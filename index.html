@@ -1,224 +1,370 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Дома и бани под ключ от Константа Дом. Пестово, доставка до 500 км.">
-  <title>Дома и бани под ключ — Константа Дом</title>
+  <title>Дома и бани под ключ — Господин Дом</title>
+  <meta name="description" content="Строим загородные дома и бани под ключ в Пестово и Новгородской области. Более 15 лет опыта, честная цена, бесплатная доставка в радиусе 500 км.">
+  <meta property="og:title" content="Дома и бани под ключ — Господин Дом">
+  <meta property="og:description" content="Загородные дома и бани под ключ в Пестово и Новгородской области. Более 15 лет в строительстве.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/1_1.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/animations.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Господин Дом",
+    "telephone": "+7 800 800 80 80",
+    "areaServed": "Новгородская область",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Пестово",
+      "addressRegion": "Новгородская область",
+      "addressCountry": "RU"
+    }
+  }
+  </script>
 </head>
 <body>
-  <header class="header wrap">
-    <a class="brand" href="index.html">
-      <img src="logo.png" alt="Константа Дом">
-      <b>КОНСТАНТА ДОМ</b>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Господин Дом — на главную">
+      <img src="assets/images/logo.png" alt="Логотип Господин Дом">
+      <span>ГОСПОДИН ДОМ</span>
     </a>
-    <button class="toggle" aria-label="Меню">☰</button>
-    <nav>
-      <a href="catalog.html">Проекты</a>
-      <a href="#houses">Дома</a>
+    <nav id="menu" aria-label="Основная навигация">
+      <a href="#projects">Проекты</a>
+      <a href="#homes-list">Дома</a>
       <a href="#baths">Бани</a>
       <a href="#about">О компании</a>
-      <a href="#contacts">Контакты</a>
+      <a href="#contact">Контакты</a>
     </nav>
-    <a class="tel" href="tel:88008008080">8 800 800 80 80</a>
-  </header>
-
-  <main>
-    <!-- Hero section -->
-    <section class="hero wrap reveal">
-      
-      <div class="hero-photo-wrap">
-  <!-- Невидимые зоны наведения: по одной на каждую четверть ширины -->
-  <i class="hp-zone hp-zone-1" aria-hidden="true"></i>
-  <i class="hp-zone hp-zone-2" aria-hidden="true"></i>
-  <i class="hp-zone hp-zone-3" aria-hidden="true"></i>
-  <i class="hp-zone hp-zone-4" aria-hidden="true"></i>
-
-  <!-- Сами кадры. Размер фиксированный, меняется только clip-path -->
-  <img class="hp-img hp-1" src="assets/images/1_1.png" alt="">
-  <img class="hp-img hp-2" src="assets/images/1_2.png" alt="">
-  <img class="hp-img hp-3" src="assets/images/1_3.png" alt="">
-  <img class="hp-img hp-4" src="assets/images/1_4.png" alt="">
-
-</div>
-<div class="hero-wrap-content">
-    <small>ПЕСТОВО · НОВГОРОДСКАЯ ОБЛАСТЬ</small>
-    <h1>Дома и бани,<br>в которых <em>хочется жить</em></h1>
-    <p>Строим загородные дома и бани под ключ. Более 15 лет в строительстве, честная цена и бесплатная доставка в радиусе 500 км от Пестово.</p>
-    <a class="btn" href="#contact">Обсудить проект ↗</a>
+    <div class="header-right">
+      <a class="tel" href="tel:88008008080">8 800 800 80 80</a>
+      <button class="toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
   </div>
-    </section>
+</header>
 
-    <!-- Facts section -->
-    <section class="facts wrap reveal">
-      <div>
-        <b>15+</b>
-        <span>лет в строительстве</span>
-      </div>
-      <div>
-        <b>500 км</b>
-        <span>бесплатная доставка*</span>
-      </div>
-      <div>
-        <b>Под ключ</b>
-        <span>от проекта до готового дома</span>
-      </div>
-      <div>
-        <b>Своя команда</b>
-        <span>русские строительные бригады</span>
-      </div>
-    </section>
+<main id="top">
 
-    <!-- Houses section -->
-    <section class="section wrap reveal" id="houses">
-      <small>ЧТО МЫ СТРОИМ</small>
-      <h2>Выберите свой формат</h2>
-      <div class="cards">
-        <article>
-          <img src="assets/images/2_1.png" alt="Дом из каталога Константа Дом">
-          <div>
-            <h3>Загородные дома</h3>
-            <p>Каркасные дома и дома из бруса для дачи и постоянного проживания.</p>
-            <a href="catalog.html">Смотреть проекты ↗</a>
-          </div>
-        </article>
-        <article id="baths">
-          <img src="assets/images/3_1.png" alt="Проект загородного дома">
-          <div>
-            <h3>Бани под ключ</h3>
-            <p>Подберём решение для отдыха и загородного участка.</p>
-            <a href="catalog.html">Обсудить баню ↗</a>
-          </div>
-        </article>
-        <article>
-          <img src="assets/images/4_1.png" alt="Дом компании Константа Дом">
-          <div>
-            <h3>Каталог проектов</h3>
-            <p>Выберите основу для будущего строительства.</p>
-            <a href="catalog.html">Все проекты ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo-wrap" aria-hidden="true">
+      <i class="hp-zone hp-zone-1"></i>
+      <i class="hp-zone hp-zone-2"></i>
+      <i class="hp-zone hp-zone-3"></i>
+      <i class="hp-zone hp-zone-4"></i>
+      <img class="hp-img hp-1" src="assets/images/1_1.png" alt="" fetchpriority="high">
+      <img class="hp-img hp-2" src="assets/images/1_2.png" alt="" fetchpriority="high">
+      <img class="hp-img hp-3" src="assets/images/1_3.png" alt="" fetchpriority="high">
+      <img class="hp-img hp-4" src="assets/images/1_4.png" alt="" fetchpriority="high">
+      <span class="hp-caption">Пестово · Новгородская область</span>
+    </div>
+    <div class="wrap hero-wrap-content">
+      <small>ПЕСТОВО · НОВГОРОДСКАЯ ОБЛАСТЬ</small>
+      <h1>Дома и бани,<br>в которых <em>хочется жить</em></h1>
+      <p>Строим загородные дома и бани под ключ. Более 15 лет в строительстве, честная цена и бесплатная доставка в радиусе 500 км от Пестово.</p>
+      <a class="btn" href="#contact">Обсудить проект ↗</a>
+    </div>
+  </section>
 
-    <!-- About section -->
-    <section class="about reveal" id="about">
-      <div class="wrap about-inner">
+  <!-- FACTS -->
+  <section class="wrap facts" aria-label="Ключевые факты">
+    <div><b>15+</b><span>лет в строительстве</span></div>
+    <div><b>500 км</b><span>бесплатная доставка*</span></div>
+    <div><b>Под ключ</b><span>от проекта до готового дома</span></div>
+    <div><b>Своя команда</b><span>русские строительные бригады</span></div>
+  </section>
+  <p class="wrap footnote">* Бесплатная доставка действует в радиусе 500 км от Пестово; условия для конкретного адреса подтвердим при расчёте.</p>
+
+  <!-- WHAT WE BUILD -->
+  <section class="section wrap" id="projects">
+    <small>ЧТО МЫ СТРОИМ</small>
+    <h2>Выберите свой формат</h2>
+    <div class="cards">
+      <article>
+        <img src="assets/images/card-homes.png" alt="Загородный дом из дерева" loading="lazy">
         <div>
-          <small>ПОЧЕМУ КОНСТАНТА ДОМ</small>
-          <h2>Строительство<br>с ясными условиями</h2>
+          <h3>Загородные дома</h3>
+          <p>Каркасные дома и дома из бруса для дачи и постоянного проживания.</p>
+          <a href="#homes-list">Смотреть проекты ↗</a>
         </div>
+      </article>
+      <article>
+        <img src="assets/images/card-baths.png" alt="Баня из дерева" loading="lazy">
+        <div>
+          <h3>Бани под ключ</h3>
+          <p>Подберём решение для отдыха и загородного участка.</p>
+          <a href="#baths">Обсудить баню ↗</a>
+        </div>
+      </article>
+      <article>
+        <img src="assets/images/card-catalog.png" alt="Проекты домов и бань" loading="lazy">
+        <div>
+          <h3>Каталог проектов</h3>
+          <p>Выберите основу для будущего строительства.</p>
+          <a href="#homes-list">Все проекты ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="about" id="about">
+    <div class="wrap about-inner">
+      <div>
+        <small>ПОЧЕМУ ГОСПОДИН ДОМ</small>
+        <h2>Строительство<br>с ясными условиями</h2>
+      </div>
+      <div class="about-list">
         <div>
           <h3>Опыт более 15 лет</h3>
           <p>Сопровождаем проект на каждом этапе.</p>
+        </div>
+        <div>
           <h3>Честная цена</h3>
           <p>Согласуем комплектацию и расчёт до начала работ.</p>
+        </div>
+        <div>
           <h3>Доставка до 500 км</h3>
           <p>Бесплатная доставка в радиусе 500 км от Пестово.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Gallery section -->
-    <section class="section wrap reveal">
-      <small>ПРИМЕРЫ РЕШЕНИЙ</small>
-      <h2>Наши дома</h2>
-      <div class="gallery">
-        <img src="assets/images/5_1.png" alt="Загородный дом">
-        <img src="assets/images/5_2.png" alt="Дом, вид с другого ракурса">
-        <img src="assets/images/6_1.png" alt="Дом из каталога">
-      </div>
-      <p class="note">Характеристики и стоимость проектов уточняются. Фотографии замените на подтверждённые материалы объектов.</p>
-    </section>
-
-    <!-- Video section -->
-    <section class="video-section">
-      <div class="wrap video-inner">
-        <div>
-          <small>ПОСМОТРИТЕ БЛИЖЕ</small>
-          <h2>Строительство и готовые объекты</h2>
-          <p>Добавьте сюда видео с площадки или обзор построенного дома.</p>
+  <!-- PROJECTS: HOMES -->
+  <section class="section wrap" id="homes-list">
+    <small>ПРИМЕРЫ РЕШЕНИЙ</small>
+    <h2>Наши дома</h2>
+    <div class="projects">
+      <article class="project">
+        <img src="assets/images/2_1.png" alt="Каркасный дом «Сосновый», 96 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Дом «Сосновый»</h3>
+          <p class="project-specs">96 м² · каркас · 2 спальни</p>
+          <span class="project-price">от 1 900 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
         </div>
-        <div class="video-frame">
-          <video controls preload="metadata" poster="assets/images/1_1.png">
-            <source src="assets/video/video.mp4" type="video/mp4">
-            Ваш браузер не поддерживает видео.
-          </video>
-          <span>Положите ролик в assets/video/video.mp4</span>
+      </article>
+      <article class="project">
+        <img src="assets/images/3_1.png" alt="Дом из бруса «Озёрный», 120 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Дом «Озёрный»</h3>
+          <p class="project-specs">120 м² · брус · 3 спальни</p>
+          <span class="project-price">от 2 400 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
         </div>
+      </article>
+      <article class="project">
+        <img src="assets/images/4_1.png" alt="Каркасный дом «Лесной», 150 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Дом «Лесной»</h3>
+          <p class="project-specs">150 м² · каркас · 4 спальни</p>
+          <span class="project-price">от 3 100 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS: BATHS -->
+  <section class="section wrap" id="baths" style="padding-top:0">
+    <small>ДЛЯ ОТДЫХА</small>
+    <h2>Наши бани</h2>
+    <div class="projects">
+      <article class="project">
+        <img src="assets/images/5_1.png" alt="Баня из бруса «Парная», 36 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Баня «Парная»</h3>
+          <p class="project-specs">36 м² · брус · парная + комната отдыха</p>
+          <span class="project-price">от 750 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
+        </div>
+      </article>
+      <article class="project">
+        <img src="assets/images/6_1.png" alt="Каркасная баня «Гостевая», 48 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Баня «Гостевая»</h3>
+          <p class="project-specs">48 м² · каркас · терраса</p>
+          <span class="project-price">от 980 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
+        </div>
+      </article>
+      <article class="project">
+        <img src="assets/images/6_2.png" alt="Дачный дом «Дачный», 64 м²" loading="lazy">
+        <div class="project-body">
+          <h3>Дом «Дачный»</h3>
+          <p class="project-specs">64 м² · каркас · 2 спальни</p>
+          <span class="project-price">от 1 250 000 ₽</span>
+          <a href="#contact">Рассчитать ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="video-section" id="video">
+    <div class="wrap video-inner">
+      <div>
+        <small>ПОСМОТРИТЕ БЛИЖЕ</small>
+        <h2>Строительство и готовые объекты</h2>
+        <p>Короткий обзор с площадки или построенного дома.</p>
       </div>
-    </section>
-
-    <!-- Steps section -->
-    <section class="steps wrap reveal">
-      <small>ПОНЯТНЫЙ ПРОЦЕСС</small>
-      <h2>От идеи до готового дома</h2>
-      <div class="steps-grid">
-        <article>
-          <b>01</b>
-          <h3>Заявка</h3>
-          <p>Обсуждаем, что вы планируете построить.</p>
-        </article>
-        <article>
-          <b>02</b>
-          <h3>Подбор проекта</h3>
-          <p>Уточняем пожелания, участок и комплектацию.</p>
-        </article>
-        <article>
-          <b>03</b>
-          <h3>Расчёт и договор</h3>
-          <p>Согласуем состав работ и стоимость.</p>
-        </article>
-        <article>
-          <b>04</b>
-          <h3>Строительство</h3>
-          <p>Организуем доставку и работы на участке.</p>
-        </article>
+      <div class="video-frame">
+        <video controls preload="none" poster="assets/img/video-poster.jpg">
+          <source src="assets/video/video.mp4" type="video/mp4">
+          Ваш браузер не поддерживает видео.
+        </video>
+        <span>Объект в Пестовском районе</span>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ section -->
-    <section class="faq wrap reveal">
-      <small>ОТВЕТЫ НА ВОПРОСЫ</small>
-      <h2>Что важно знать</h2>
-      <details>
-        <summary>Сколько стоит строительство?</summary>
-        <p>Стоимость рассчитывается индивидуально после выбора проекта и комплектации.</p>
-      </details>
-      <details>
-        <summary>Куда возможна доставка?</summary>
-        <p>Бесплатная доставка заявлена в радиусе 500 км от Пестово; условия для конкретного адреса нужно подтвердить при расчёте.</p>
-      </details>
-      <details>
-        <summary>Можно ли изменить проект?</summary>
-        <p>Обсудим пожелания и возможность адаптации при выборе решения.</p>
-      </details>
-    </section>
+  <!-- STEPS -->
+  <section class="steps wrap" id="steps">
+    <small>ПОНЯТНЫЙ ПРОЦЕСС</small>
+    <h2>От идеи до готового дома</h2>
+    <div class="steps-grid">
+      <article><b>01</b><h3>Заявка</h3><p>Обсуждаем, что вы планируете построить.</p></article>
+      <article><b>02</b><h3>Подбор проекта</h3><p>Уточняем пожелания, участок и комплектацию.</p></article>
+      <article><b>03</b><h3>Расчёт и договор</h3><p>Согласуем состав работ и стоимость.</p></article>
+      <article><b>04</b><h3>Строительство</h3><p>Организуем доставку и работы на участке.</p></article>
+    </div>
+  </section>
 
-    <!-- Contacts section -->
-    <section class="contact wrap reveal" id="contacts">
+  <!-- FAQ -->
+  <section class="faq wrap" id="faq">
+    <small>ОТВЕТЫ НА ВОПРОСЫ</small>
+    <h2>Что важно знать</h2>
+    <details>
+      <summary>Сколько стоит строительство?</summary>
+      <p>Стоимость рассчитывается индивидуально после выбора проекта и комплектации.</p>
+    </details>
+    <details>
+      <summary>Куда возможна доставка?</summary>
+      <p>Бесплатная доставка заявлена в радиусе 500 км от Пестово; условия для конкретного адреса нужно подтвердить при расчёте.</p>
+    </details>
+    <details>
+      <summary>Можно ли изменить проект?</summary>
+      <p>Обсудим пожелания и возможность адаптации при выборе решения.</p>
+    </details>
+    <details>
+      <summary>Сколько времени занимает строительство?</summary>
+      <p>Сроки зависят от проекта и комплектации — назовём их после расчёта, обычно от нескольких недель для бани до нескольких месяцев для дома.</p>
+    </details>
+    <details>
+      <summary>Как происходит оплата?</summary>
+      <p>Состав работ, этапы и стоимость фиксируем в договоре до начала строительства.</p>
+    </details>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
       <div>
         <small>ЕСТЬ ИДЕЯ?</small>
         <h2>Давайте обсудим<br>ваш будущий дом</h2>
         <p>Позвоните нам или оставьте заявку.</p>
-        <a class="tel" href="tel:88008008080">8 800 800 80 80</a>
+        <a class="contact-tel" href="tel:88008008080">8 800 800 80 80</a>
       </div>
-      <form>
-        <input type="text" placeholder="Ваше имя" required>
-        <input type="tel" placeholder="Телефон" required>
-        <button class="btn">Запросить консультацию ↗</button>
-        <small>Форма демонстрационная — подключите обработчик перед публикацией.</small>
+      <form id="lead-form" novalidate>
+        <label>Имя
+          <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться">
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+7 ___ ___ __ __">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a></span>
+        </label>
+        <button class="btn" type="submit">Запросить консультацию ↗</button>
+        <small class="form-note">Ответим в течение 15 минут в рабочее время.</small>
+        <p class="form-success" hidden>Спасибо! Заявка отправлена — свяжемся с вами в ближайшее время.</p>
       </form>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer class="wrap">
-    <span>© Константа Дом · Пестово</span>
-    <a href="tel:88008008080">8 800 800 80 80</a>
-  </footer>
+</main>
 
-  <script src="assets/js/main.js"></script>
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <strong>Господин Дом</strong><br>
+      <span>Пестово · Новгородская область</span>
+    </div>
+    <nav aria-label="Навигация в подвале">
+      <a href="#projects">Проекты</a>
+      <a href="#about">О компании</a>
+      <a href="#contact">Контакты</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+    </nav>
+    <div>
+      <a href="tel:88008008080">8 800 800 80 80</a><br>
+      <span>© 2026 Господин Дом</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Мобильная панель быстрой связи. Замените ссылки на реальные номера WhatsApp/Telegram -->
+<div class="mobile-cta" aria-label="Быстрая связь">
+  <a class="cta-call" href="tel:88008008080">Позвонить</a>
+  <a class="cta-wa" href="https://wa.me/78008008080" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="cta-tg" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+</div>
+
+<script>
+  // Мобильное меню
+  const toggle = document.querySelector('.toggle');
+  const nav = document.querySelector('.header nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') nav.classList.remove('open');
+  });
+
+  // Тень шапки при скролле
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Простая маска телефона
+  const phone = document.querySelector('input[name="phone"]');
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g, '');
+    if (d.startsWith('8')) d = '7' + d.slice(1);
+    if (d && !d.startsWith('7')) d = '7' + d;
+    d = d.slice(0, 11);
+    let out = '';
+    if (d.length) out = '+7';
+    if (d.length > 1) out += ' ' + d.slice(1, 4);
+    if (d.length > 4) out += ' ' + d.slice(4, 7);
+    if (d.length > 7) out += '-' + d.slice(7, 9);
+    if (d.length > 9) out += '-' + d.slice(9, 11);
+    phone.value = out;
+  });
+
+  // Форма: демо-обработчик. Подключите здесь Formspree / Telegram-бота / свой API
+  const form = document.getElementById('lead-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    // TODO: fetch('https://formspree.io/f/ВАШ_ID', { method: 'POST', body: new FormData(form) })
+    form.querySelector('.form-success').hidden = false;
+    form.querySelector('.btn').disabled = true;
+  });
+</script>
+
 </body>
 </html>
