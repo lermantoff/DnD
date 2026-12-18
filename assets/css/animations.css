@@ -1,0 +1,125 @@
+/* Hero animation */
+.hero-photo-wrap {
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-photo-wrap img {
+  width: 100%;
+  height: 430px;
+  display: block;
+}
+
+.hero-photo-wrap span {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  background: #20251f9c;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: white;
+  z-index: 1;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cards hover */
+.cards article {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cards article:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Button hover */
+.btn {
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #788438;
+  transform: translateY(-2px);
+}
+
+/* FAQ accordion */
+.faq summary {
+  position: relative;
+  padding-right: 30px;
+}
+
+.faq summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: #778044;
+  transition: transform 0.3s ease;
+}
+
+.faq details[open] summary::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Steps hover */
+.steps-grid article:hover h3 {
+  color: #788438;
+}
+
+/* Gallery hover */
+.gallery img {
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  opacity: 1;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* Facts hover */
+.facts div {
+  transition: all 0.3s ease;
+}
+
+.facts div:hover {
+  background: #f0f0e6;
+  padding-left: 25px;
+  border-left-color: #788438;
+}
+
+/* Header shadow on scroll */
+.header.scrolled {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile menu animation */
+.header nav.open a {
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

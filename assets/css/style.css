@@ -1,0 +1,623 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f7f2;
+  color: #20251f;
+  font-family: Arial, sans-serif;
+}
+
+.wrap {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+}
+
+.header {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #dfe2d9;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #314b3b;
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: .06em;
+}
+
+.brand img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.header nav {
+  display: flex;
+  gap: 26px;
+}
+
+.header nav a,
+.tel,
+footer a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.tel {
+  font-weight: bold;
+}
+
+.toggle {
+  display: none;
+}
+
+.hero {
+  padding-block: 68px 0;      /* было 68px 52px */
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 500px;          /* = высоте коллажа, чтобы фото не обрезалось снизу */
+}
+
+/* Контент героя: центрированная колонка, пропускает курсор к коллажу */
+.hero-wrap-content {
+  position: relative;
+  z-index: 10;
+  padding-top: 40px;
+  padding-bottom: 0;          /* было 120px */
+  margin-inline: auto;
+  max-width: 1200px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Ссылки и кнопки внутри контента — кликабельны */
+.hero-wrap-content a,
+.hero-wrap-content button {
+  pointer-events: auto;
+}
+
+/* Подпись фото — поверх картинок, не мешает наведению */
+.hero-photo-wrap .hp-caption {
+  z-index: 30;
+  pointer-events: none;
+}
+
+
+.hero-photo-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 500px;
+  overflow: hidden;
+  background: #dfe2d9;
+  z-index: 0; 
+}
+/* Вуаль под текстом: высветляет центр коллажа, края остаются «живыми» */
+.hero-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;              /* выше картинок (1–10), ниже зон наведения (20) */
+  pointer-events: none;     /* наведение на коллаж не блокирует */
+  background: radial-gradient(ellipse 58% 80% at 30% 50%,
+    rgba(247, 247, 242, .75) 0%,
+    rgba(247, 247, 242, .75) 38%,
+    rgba(247, 247, 242, .10) 66%,
+    rgba(247, 247, 242, 0) 100%);
+}
+/* ===== Hero-коллаж: 4 фото внахлёст ===== */
+.hero-photo-wrap .hp-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 500px;              /* размер не меняется */
+  object-fit: cover;
+  display: block;
+  /* z-index: при наведении меняется сразу, при уходе — после окончания анимации,
+     чтобы сворачивающаяся картинка оставалась поверх остальных */
+  transition: clip-path .55s cubic-bezier(.4, 0, .2, 1),
+              z-index 0s linear .55s;
+  will-change: clip-path;
+}
+
+/* Базовые маски: inset(top right bottom left) в % от ширины самой картинки */
+.hero-photo-wrap .hp-1 { z-index: 1; clip-path: inset(0 75% 0 0); }   /* видно 0–25%   */
+.hero-photo-wrap .hp-2 { z-index: 2; clip-path: inset(0 50% 0 25%); }  /* видно 25–50%  */
+.hero-photo-wrap .hp-3 { z-index: 3; clip-path: inset(0 25% 0 50%); }  /* видно 50–75%  */
+.hero-photo-wrap .hp-4 { z-index: 4; clip-path: inset(0 0 0 75%); }    /* видно 75–100% */
+
+/* Зоны наведения — прозрачные, поверх картинок */
+.hero-photo-wrap .hp-zone {
+  position: absolute;
+  top: 0;
+  width: 25%;
+  height: 500px;
+  display: block;
+  z-index: 20;               /* выше картинок (1–10) */
+  pointer-events: auto;
+}
+.hero-photo-wrap .hp-zone-1 { left: 0; }
+.hero-photo-wrap .hp-zone-2 { left: 25%; }
+.hero-photo-wrap .hp-zone-3 { left: 50%; }
+.hero-photo-wrap .hp-zone-4 { left: 75%; }
+
+/* Наведение: картинка снимает маску и перекрывает остальные */
+.hero-photo-wrap .hp-zone-1:hover ~ .hp-1,
+.hero-photo-wrap .hp-zone-2:hover ~ .hp-2,
+.hero-photo-wrap .hp-zone-3:hover ~ .hp-3,
+.hero-photo-wrap .hp-zone-4:hover ~ .hp-4 {
+  clip-path: inset(0 0 0 0);
+  z-index: 10;
+  /* важное отличие от базового правила: z-index применяется без задержки */
+  transition: clip-path .55s cubic-bezier(.4, 0, .2, 1),
+              z-index 0s linear 0s;
+}
+
+/* Подпись остаётся поверх всего и не мешает наведению */
+.hero-photo-wrap .hp-caption {
+  z-index: 30;
+  pointer-events: none;
+}
+
+.hero small,
+.section > small,
+.about small,
+.contact small {
+  font-weight: bold;
+  letter-spacing: .16em;
+  color: #778044;
+  font-size: 10px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.07;
+  letter-spacing: -.05em;
+  margin: 22px 0;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: #788438;
+}
+
+.hero p {
+  color: #6f756e;
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.btn {
+  display: inline-block;
+  background: #314b3b;
+  color: white;
+  border: 0;
+  padding: 15px 20px;
+  text-decoration: none;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+.hero-photo {
+  height: 500px;
+  position: relative;
+  background: #dfe2d9;
+}
+
+.hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-photo span {
+  position: absolute;
+  bottom: 14px;
+  left: 16px;
+  color: white;
+  background: #20251f9c;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid #dfe2d9;
+  padding: 23px 0;
+}
+
+.facts div {
+  padding: 0 18px;
+  border-left: 1px solid #dfe2d9;
+  display: grid;
+  gap: 7px;
+}
+
+.facts div:first-child {
+  border: 0;
+  padding-left: 0;
+}
+
+.facts b {
+  font-size: 17px;
+}
+
+.facts span {
+  font-size: 11px;
+  color: #6f756e;
+}
+
+.section {
+  padding-block: 82px;
+}
+
+.section h2,
+.about h2,
+.contact h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -.04em;
+  margin: 12px 0 30px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.cards article {
+  background: #eeefe8;
+}
+
+.cards img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.cards article div {
+  padding: 20px;
+}
+
+.cards h3 {
+  margin: 0;
+}
+
+.cards p {
+  color: #6f756e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cards a {
+  color: #314b3b;
+  font-weight: bold;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.about {
+  background: #314b3b;
+  color: white;
+  padding: 70px 0;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.about small {
+  color: #d7e25a;
+}
+
+.about p {
+  color: #d2d8d0;
+  font-size: 13px;
+}
+
+.about h3 {
+  margin: 14px 0 4px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.note {
+  font-size: 11px;
+  color: #777;
+}
+
+.contact {
+  padding-block: 65px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  background: #e8ebe2;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+}
+
+.contact p {
+  color: #6f756e;
+}
+
+.contact form {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.contact input {
+  padding: 14px 3px;
+  border: 0;
+  border-bottom: 1px solid #aaa;
+  background: transparent;
+  font: inherit;
+}
+
+.contact form small {
+  font-size: 10px;
+  color: #777;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 25px;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .header nav {
+    display: none;
+  }
+
+  .toggle {
+    display: block;
+    border: 0;
+    background: none;
+    font-size: 22px;
+  }
+
+  .header nav.open {
+    display: flex;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: #f7f7f2;
+    padding: 20px 24px;
+    flex-direction: column;
+    z-index: 4;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 45px;
+    gap: 28px;
+    overflow: hidden;
+  }
+
+  .hero-wrap-content {
+    padding-top: 30px;
+    padding-bottom: 0px;
+    margin-inline: auto;
+  }
+
+  .hero-photo-wrap {
+    height: 330px;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .facts div:nth-child(3) {
+    border: 0;
+    padding-left: 0;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-inner,
+  .contact {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+
+  .tel {
+    font-size: 11px;
+  }
+
+  .brand {
+    font-size: 11px;
+  }
+
+  .brand img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+  }
+
+  .cards,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery img {
+    height: 240px;
+  }
+
+  .facts div {
+    padding-left: 10px;
+  }
+
+  .contact {
+    padding-inline: 16px;
+  }
+
+  .hero-wrap-content {
+    padding-top: 20px;
+    padding-bottom: 0px;
+    margin-inline: auto;
+  }
+
+  .hero-photo-wrap {
+    height: 280px;
+  }
+}
+
+.video-section {
+  background: #eceee7;
+  padding: 60px 0;
+}
+
+.video-inner {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.video-inner h2,
+.steps h2,
+.faq h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -.04em;
+}
+
+.video-inner p,
+.steps p,
+.faq p {
+  color: #6f756e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.video-frame {
+  position: relative;
+  background: #314b3b;
+  aspect-ratio: 16/9;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-frame span {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: #20251fbb;
+  color: white;
+  padding: 8px 10px;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.steps {
+  padding-block: 75px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.steps-grid article {
+  border-top: 1px solid #b9beb3;
+  padding-top: 14px;
+}
+
+.steps-grid b {
+  color: #778044;
+  font-size: 12px;
+}
+
+.steps-grid h3 {
+  font-size: 16px;
+}
+
+.faq {
+  padding-block: 0 75px;
+}
+
+.faq details {
+  border-top: 1px solid #dfe2d9;
+  padding: 17px 0;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.faq details p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .video-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
