@@ -642,6 +642,21 @@ img { max-width: 100%; }
 .faq-more:hover { color: #788438; }
 .faq-more:hover span { transform: translateX(4px); }
 .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+/* Ссылки внутри ответов FAQ */
+.faq details p a,
+.faq-group p a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(49, 75, 59, .35);
+  transition: color .2s ease, text-decoration-color .2s ease;
+}
+
+.faq details p a:hover,
+.faq-group p a:hover {
+  color: #788438;
+  text-decoration-color: currentColor;
+}
 
 /* ===================== FAQ PAGE ===================== */
 .faq-page { padding-block: 40px var(--section); }
@@ -653,6 +668,20 @@ img { max-width: 100%; }
 .faq-cta { margin-top: 56px; padding: 28px; background: #e8ebe2; border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
 .faq-cta p { margin: 0; font-size: 18px; font-weight: 600; }
 .faq-cta .btn { margin-top: 0; }
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.back-link:hover { color: var(--green); }
 
 /* ===================== CONTACT ===================== */
 
@@ -946,8 +975,39 @@ img { max-width: 100%; }
 
   .hero h1 { font-size: 42px; }
 
-  .hero-photo-wrap { height: 280px; }
-  .hero { min-height: 280px; }
+  .hero {
+  --hero-photo-h: 280px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 0;
+  min-height: 0;
+}
+
+.hero-photo-wrap,
+.hero-wrap-content { grid-area: 1 / 1; }
+
+.hero-photo-wrap {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: var(--hero-photo-h);
+}
+
+.hero-wrap-content {
+  display: grid;
+  grid-template-rows: var(--hero-photo-h) auto;
+  align-content: start;
+  padding-top: 0;
+}
+
+.hero h1 {
+  grid-row: 1;
+  align-self: end;
+  margin: 0 0 20px;
+}
+
+.hero p { margin: 16px 0 0; }
 
   .cards,
   .projects,
