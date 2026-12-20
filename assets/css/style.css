@@ -770,7 +770,10 @@ footer span { color: var(--muted); }
 
   .menu-contacts .tel { font-size: 16px; }
   .menu-contacts .email { font-size: 13px; }
-  .menu-contacts .socials { margin-top: 8px; }
+  .menu-contacts .socials { margin-top: 8px; gap: 10px; }
+  .menu-contacts .socials a { width: 44px; height: 44px; }
+  .menu-contacts .socials svg { width: 20px; height: 20px; }
+  .menu-contacts .socials a.soc-max { font-size: 12px; }
 }
 
 @media (max-width: 800px) {
