@@ -388,6 +388,95 @@ img { max-width: 100%; }
   padding-bottom: 4px;
 }
 
+.founder {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 56px;
+  align-items: center;
+}
+/* Отбивка между блоками: тонкая линия с ромбом по центру */
+.founder { padding-bottom: 0; }
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 44px;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.section-divider span {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+
+/* Блок сразу после отбивки не добавляет свой верхний отступ — иначе снова большой пробел */
+.section-divider + .section { padding-top: 0; }
+
+.founder blockquote {
+  margin: 18px 0 0;
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink);
+}
+
+.founder-card {
+  position: relative;
+  margin: 0;
+  min-height: 340px;
+  padding: 28px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background: var(--green);
+  color: #fff;
+}
+
+.founder-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 0% 100%, rgba(201, 216, 74, .22) 0%, transparent 60%);
+}
+
+.founder-card img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.founder-card figcaption {
+  position: relative;
+  z-index: 1;
+  max-width: 52%;
+  display: grid;
+  gap: 6px;
+}
+
+.founder-card strong { font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+.founder-card span { font-size: 13px; opacity: .85; }
+
+@media (max-width: 800px) {
+  .founder { grid-template-columns: 1fr; gap: 28px; }
+  .founder-card { min-height: 300px; }
+}
 /* ===================== SECTIONS ===================== */
 
 .section { padding-block: var(--section); }
