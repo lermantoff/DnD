@@ -64,25 +64,67 @@ img { max-width: 100%; }
   gap: 10px;
   color: var(--green);
   text-decoration: none;
-  font-size: 14px;
+  font-size: 25px;
   font-weight: 600;
   letter-spacing: .06em;
 }
 
-.brand img { width: 40px; height: 40px; object-fit: contain; }
+.brand img { width: 80px; height: 80px; object-fit: contain; }
 
 .header nav { display: flex; gap: 26px; }
 
 .header nav a {
   color: inherit;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 16px;
   transition: color .2s ease;
 }
 
 .header nav a:hover { color: var(--green); }
 
 .header-right { display: flex; align-items: center; gap: 16px; }
+
+.header-contacts {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.header-contacts .tel { font-size: 14px; }
+
+.email {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+
+.email:hover { color: var(--green); }
+
+.socials { display: flex; align-items: center; gap: 6px; }
+
+.socials a {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8ebe2;
+  color: var(--green);
+  text-decoration: none;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.socials a:hover { background: var(--green); color: #fff; transform: translateY(-2px); }
+.socials a:focus-visible { outline: 2px solid #788438; outline-offset: 2px; }
+
+.socials svg { width: 16px; height: 16px; fill: currentColor; display: block; }
+
+.socials a.soc-max { font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+
+.menu-contacts { display: none; }
 
 .tel {
   font-weight: 600;
@@ -162,45 +204,31 @@ img { max-width: 100%; }
   will-change: clip-path;
 }
 
-.hero-photo-wrap .hp-1 {
-  z-index: 1;
-  clip-path: polygon(0 0, 35% 0, 25% 100%, 0 100%);          /* 0–25% снизу, 0–35% сверху */
-}
-.hero-photo-wrap .hp-2 {
-  z-index: 2;
-  clip-path: polygon(35% 0, 60% 0, 50% 100%, 25% 100%);      /* 25–50% снизу, 35–60% сверху */
-}
-.hero-photo-wrap .hp-3 {
-  z-index: 3;
-  clip-path: polygon(60% 0, 85% 0, 75% 100%, 50% 100%);      /* 50–75% снизу, 60–85% сверху */
-}
-.hero-photo-wrap .hp-4 {
-  z-index: 4;
-  clip-path: polygon(85% 0, 100% 0, 100% 100%, 75% 100%);    /* 75–100% снизу, 85–100% сверху */
-}
+.hero-photo-wrap .hp-1 { z-index: 1; clip-path: inset(0 75% 0 0); }
+.hero-photo-wrap .hp-2 { z-index: 2; clip-path: inset(0 50% 0 25%); }
+.hero-photo-wrap .hp-3 { z-index: 3; clip-path: inset(0 25% 0 50%); }
+.hero-photo-wrap .hp-4 { z-index: 4; clip-path: inset(0 0 0 75%); }
 
 .hero-photo-wrap .hp-zone {
   position: absolute;
   top: 0;
-  left: 0;
-  width: 100%;
+  width: 25%;
   height: 100%;
   display: block;
-  z-index: 20;               /* выше картинок (1–10) */
+  z-index: 20;
   pointer-events: auto;
 }
 
-.hero-photo-wrap .hp-zone-1 { clip-path: polygon(0 0, 35% 0, 25% 100%, 0 100%); }
-.hero-photo-wrap .hp-zone-2 { clip-path: polygon(35% 0, 60% 0, 50% 100%, 25% 100%); }
-.hero-photo-wrap .hp-zone-3 { clip-path: polygon(60% 0, 85% 0, 75% 100%, 50% 100%); }
-.hero-photo-wrap .hp-4,
-.hero-photo-wrap .hp-zone-4 { clip-path: polygon(85% 0, 100% 0, 100% 100%, 75% 100%); }
+.hero-photo-wrap .hp-zone-1 { left: 0; }
+.hero-photo-wrap .hp-zone-2 { left: 25%; }
+.hero-photo-wrap .hp-zone-3 { left: 50%; }
+.hero-photo-wrap .hp-zone-4 { left: 75%; }
 
 .hero-photo-wrap .hp-zone-1:hover ~ .hp-1,
 .hero-photo-wrap .hp-zone-2:hover ~ .hp-2,
 .hero-photo-wrap .hp-zone-3:hover ~ .hp-3,
 .hero-photo-wrap .hp-zone-4:hover ~ .hp-4 {
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: inset(0 0 0 0);
   z-index: 10;
   transition: clip-path .55s cubic-bezier(.4, 0, .2, 1),
               z-index 0s linear 0s;
@@ -273,6 +301,8 @@ img { max-width: 100%; }
 
 /* ===================== FACTS ===================== */
 
+.facts-section { position: relative; }
+
 .facts {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -280,24 +310,74 @@ img { max-width: 100%; }
   padding: 23px 0;
 }
 
-.facts div {
+.fact {
   padding: 0 18px;
   border-left: 1px solid var(--line);
   display: grid;
   gap: 7px;
   transition: background .25s ease;
+  cursor: default;
 }
 
-.facts div:first-child { border: 0; padding-left: 0; }
-.facts div:hover { background: #f0f0e6; }
+.fact:first-child { border: 0; padding-left: 0; }
 
-.facts b { font-size: 17px; }
+.fact:focus { outline: none; }
+
+/* Подсветка: наведение всегда главнее фокуса */
+.fact:hover { background: #f0f0e6; }
+.fact:hover b { color: #5d6a2e; }
+
+.fact:focus-visible { box-shadow: inset 0 0 0 2px #788438; border-radius: 6px; }
+
+.facts:not(:has(.fact:hover)) .fact:focus-visible { background: #f0f0e6; }
+.facts:not(:has(.fact:hover)) .fact:focus-visible b { color: #5d6a2e; }
+
+.facts b { font-size: 17px; transition: color .2s ease; }
+
 .facts span { font-size: 14px; color: var(--muted); }
+
+/* Панель с описанием факта: появляется под таблицей при наведении/фокусе */
+.facts-panel {
+  display: grid;
+  padding-top: 16px;
+  min-height: 88px;
+}
+
+.fact-text {
+  grid-area: 1 / 1;
+  margin: 0;
+  max-width: 820px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .25s ease, transform .25s ease;
+  pointer-events: none;
+}
+
+/* Наведение на факт — показываем его текст, даже если другой факт в фокусе */
+.facts:has(.fact:nth-child(1):hover) + .facts-panel .fact-text:nth-child(1),
+.facts:has(.fact:nth-child(2):hover) + .facts-panel .fact-text:nth-child(2),
+.facts:has(.fact:nth-child(3):hover) + .facts-panel .fact-text:nth-child(3),
+.facts:has(.fact:nth-child(4):hover) + .facts-panel .fact-text:nth-child(4) {
+  opacity: 1;
+  transform: none;
+}
+
+/* Клавиатурный фокус — только пока курсор не наведён ни на один факт */
+.facts:not(:has(.fact:hover)):has(.fact:nth-child(1):focus-visible) + .facts-panel .fact-text:nth-child(1),
+.facts:not(:has(.fact:hover)):has(.fact:nth-child(2):focus-visible) + .facts-panel .fact-text:nth-child(2),
+.facts:not(:has(.fact:hover)):has(.fact:nth-child(3):focus-visible) + .facts-panel .fact-text:nth-child(3),
+.facts:not(:has(.fact:hover)):has(.fact:nth-child(4):focus-visible) + .facts-panel .fact-text:nth-child(4) {
+  opacity: 1;
+  transform: none;
+}
 
 .footnote {
   font-size: 12px;
   color: var(--muted);
-  margin: 12px auto 0;
+  margin: 0;
   padding-bottom: 4px;
 }
 
@@ -343,16 +423,27 @@ img { max-width: 100%; }
 
 .cards article:hover img { transform: scale(1.04); }
 
-.cards article div { padding: 20px; }
-.cards h3 { margin: 0; }
-.cards p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.cards article div {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
 
+.cards h3 { margin: 0; }
+.cards p { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 6px; }
+
+/* Ссылки — каждая на своей строке */
 .cards a {
+  display: block;
   color: var(--green);
   font-weight: 600;
   font-size: 13px;
   text-decoration: none;
 }
+
+.cards a:hover { text-decoration: underline; }
 
 /* ----- Почему мы ----- */
 
@@ -487,10 +578,10 @@ img { max-width: 100%; }
   padding-top: 14px;
 }
 
-.steps-grid b { color: #5d6a2e; font-size: 12px; }
+.steps-grid b { color: #5d6a2e; font-size: 18px; }
 
 .steps-grid h3 {
-  font-size: 16px;
+  font-size: 20px;
   margin: 10px 0 6px;
   transition: color .25s ease;
 }
@@ -642,7 +733,12 @@ footer span { color: var(--muted); }
 
 /* ===================== MEDIA ===================== */
 
-@media (max-width: 800px) {
+@media (max-width: 1024px) {
+  .header nav { gap: 16px; }
+  .header-contacts .email { display: none; }
+}
+
+@media (max-width: 960px) {
   .header nav { display: none; }
 
   .toggle { display: block; }
@@ -654,7 +750,7 @@ footer span { color: var(--muted); }
     left: 0;
     right: 0;
     background: var(--bg);
-    padding: 20px 24px;
+    padding: 20px 24px 24px;
     flex-direction: column;
     gap: 16px;
     z-index: 60;
@@ -663,7 +759,21 @@ footer span { color: var(--muted); }
   }
 
   .header nav.open a { animation: slideIn .3s ease both; }
+  .header nav.open .menu-contacts .socials a { animation: none; }
 
+  .menu-contacts {
+    display: grid;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .menu-contacts .tel { font-size: 16px; }
+  .menu-contacts .email { font-size: 13px; }
+  .menu-contacts .socials { margin-top: 8px; }
+}
+
+@media (max-width: 800px) {
   .hero { padding-top: 45px; min-height: 330px; }
 
   .hero-wrap-content { padding-top: 30px; }
@@ -672,7 +782,7 @@ footer span { color: var(--muted); }
 
   .facts { grid-template-columns: 1fr 1fr; gap: 20px; }
 
-  .facts div:nth-child(3) { border: 0; padding-left: 0; }
+  .facts .fact:nth-child(3) { border: 0; padding-left: 0; }
 
   .cards { grid-template-columns: 1fr 1fr; }
 
@@ -722,12 +832,19 @@ footer span { color: var(--muted); }
   body { padding-bottom: 72px; }
 }
 
+@media (max-width: 700px) {
+  .header-right > .socials { display: none; }
+}
+
 @media (max-width: 520px) {
   .wrap { width: calc(100% - 32px); }
 
+  .header-inner { gap: 12px; }
+  .header-right { gap: 8px; }
+
   .tel { font-size: 12px; }
   .brand { font-size: 11px; }
-  .brand img { width: 32px; height: 32px; }
+  .brand img { width: 64px; height: 64px; }
 
   .hero h1 { font-size: 42px; }
 
@@ -738,11 +855,26 @@ footer span { color: var(--muted); }
   .projects,
   .steps-grid { grid-template-columns: 1fr; }
 
-  .facts div { padding-left: 10px; }
+  .facts .fact { padding-left: 10px; }
+
+.facts-panel { min-height: 0; padding-top: 14px; }
+.fact-text { font-size: 14px; }
 
   .contact-inner { gap: 24px; }
 }
+/* Устройства без наведения (тач): текст показывается по тапу через :focus */
+@media (hover: none) {
+  .fact:focus { background: #f0f0e6; }
+  .fact:focus b { color: #5d6a2e; }
 
+  .facts:has(.fact:nth-child(1):focus) + .facts-panel .fact-text:nth-child(1),
+  .facts:has(.fact:nth-child(2):focus) + .facts-panel .fact-text:nth-child(2),
+  .facts:has(.fact:nth-child(3):focus) + .facts-panel .fact-text:nth-child(3),
+  .facts:has(.fact:nth-child(4):focus) + .facts-panel .fact-text:nth-child(4) {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes slideIn {
   from { opacity: 0; transform: translateX(-20px); }
   to   { opacity: 1; transform: translateX(0); }
