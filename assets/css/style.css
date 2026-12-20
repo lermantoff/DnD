@@ -897,7 +897,7 @@ img { max-width: 100%; }
 
   .steps-grid { grid-template-columns: 1fr 1fr; }
 
-  .footer-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
+
 
   .mobile-cta {
     display: flex;
