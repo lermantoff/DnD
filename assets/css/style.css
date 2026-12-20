@@ -806,6 +806,18 @@ img { max-width: 100%; }
 
 .footer-bottom a { color: #98a396; text-decoration: none; }
 .footer-bottom a:hover { color: #fff; }
+/* --- адаптив подвала (в том же блоке, чтобы не терялся) --- */
+
+.footer-grid > * { min-width: 0; }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; padding-block: 40px 24px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
 
 /* ===================== MOBILE CTA ===================== */
 
