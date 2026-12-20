@@ -64,7 +64,7 @@ img { max-width: 100%; }
   gap: 10px;
   color: var(--green);
   text-decoration: none;
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: .06em;
 }
@@ -373,7 +373,14 @@ img { max-width: 100%; }
   opacity: 1;
   transform: none;
 }
+/* Автоперебор фактов (класс .is-active ставит скрипт) */
+.fact.is-active { background: #f0f0e6; }
+.fact.is-active b { color: #5d6a2e; }
 
+.fact-text.is-active {
+  opacity: 1;
+  transform: none;
+}
 .footnote {
   font-size: 12px;
   color: var(--muted);
@@ -620,6 +627,32 @@ img { max-width: 100%; }
 
 .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
 .faq details p { margin-bottom: 0; }
+.faq-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.faq-more span { display: inline-block; transition: transform .2s ease; }
+.faq-more:hover { color: #788438; }
+.faq-more:hover span { transform: translateX(4px); }
+.faq details:last-of-type { border-bottom: 1px solid var(--line); }
+
+/* ===================== FAQ PAGE ===================== */
+.faq-page { padding-block: 40px var(--section); }
+.faq-page h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -.04em; line-height: 1.1; margin: 12px 0 14px; }
+.faq-lead { max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0; }
+.faq-group { margin-top: 52px; }
+.faq-group h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.02em; margin: 0 0 12px; }
+.faq-group .faq { padding-block: 0; }   /* убираем большой отступ секции между группами */
+.faq-cta { margin-top: 56px; padding: 28px; background: #e8ebe2; border-radius: var(--radius); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.faq-cta p { margin: 0; font-size: 18px; font-weight: 600; }
+.faq-cta .btn { margin-top: 0; }
 
 /* ===================== CONTACT ===================== */
 
@@ -701,31 +734,78 @@ img { max-width: 100%; }
 
 /* ===================== FOOTER ===================== */
 
-footer { border-top: 1px solid var(--line); }
+.footer {
+  background: #22302a;        /* тёмный зелёный — контрастный подвал, как в примере */
+  color: #e6e8e2;
+}
 
-.footer-inner {
+.footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   gap: 40px;
-  padding-block: 40px;
-  font-size: 13px;
+  padding-block: 56px 40px;
 }
 
-.footer-inner nav {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-}
-
-footer a {
-  color: inherit;
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+/* логотип в PNG зелёный — на тёмном фоне показываем его белым силуэтом */
+.footer-logo img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.footer-tagline { margin: 16px 0 4px; font-size: 13px; color: #b9c2b8; }
+.footer-copy { margin: 0 0 20px; font-size: 13px; color: #b9c2b8; }
+
+.footer-contacts { display: grid; gap: 8px; }
+
+.footer-contacts a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
   transition: color .2s ease;
 }
 
-footer a:hover { color: var(--green); }
-footer span { color: var(--muted); }
+.footer-contacts a:hover { color: var(--accent); }
+
+.footer-col { display: grid; align-content: start; gap: 10px; }
+
+.footer-col h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #fff; }
+
+.footer-col a {
+  color: #b9c2b8;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.footer-col a:hover { color: #fff; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 18px 24px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 12px;
+  color: #98a396;
+}
+
+.footer-bottom a { color: #98a396; text-decoration: none; }
+.footer-bottom a:hover { color: #fff; }
 
 /* ===================== MOBILE CTA ===================== */
 
@@ -783,14 +863,7 @@ footer span { color: var(--muted); }
 
 
   .hero-photo-wrap { height: 100%; }
-  .hero-photo-wrap::after {
-  background: radial-gradient(ellipse 150% 100% at 30% 45%,
-    rgba(247, 247, 242, .93) 0%,
-    rgba(247, 247, 242, .88) 55%,
-    rgba(247, 247, 242, .72) 85%,
-    rgba(247, 247, 242, .55) 100%);
-}
-.hero-photo-wrap .hp-caption { display: none; }
+  
 
 
   .facts { grid-template-columns: 1fr 1fr; gap: 20px; }
