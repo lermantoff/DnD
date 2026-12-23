@@ -1459,6 +1459,85 @@ img { max-width: 100%; }
   .p-gallery-thumbs { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* ===================== 3D-МОДЕЛЬ ПРОЕКТА ===================== */
+
+.p-model-lead { color: var(--muted); line-height: 1.75; margin: -10px 0 26px; max-width: 720px; }
+
+.p-model { position: relative; }
+
+.p-model-stage {
+  position: relative;
+  height: clamp(320px, 46vw, 560px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 10%, #ffffff 0%, rgba(255, 255, 255, 0) 62%),
+    linear-gradient(180deg, #f1f3e8 0%, #e4e8d8 100%);
+}
+
+.p-model-canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.p-model-canvas:active { cursor: grabbing; }
+
+.p-model [hidden] { display: none !important; }
+
+.p-model-loader {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  color: var(--muted); font-size: 14px; pointer-events: none;
+}
+.p-model-loader-bar { width: min(260px, 60%); height: 4px; border-radius: 999px; background: rgba(49, 75, 59, .14); overflow: hidden; }
+.p-model-loader-bar i { display: block; height: 100%; width: 0; background: var(--green); border-radius: inherit; transition: width .2s ease; }
+
+.p-model-empty { position: absolute; inset: 0; }
+.p-model-empty img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-model-empty::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(29, 35, 29, 0) 38%, rgba(29, 35, 29, .66) 100%);
+}
+.p-model-empty p {
+  position: absolute; left: 22px; right: 22px; bottom: 18px; margin: 0; z-index: 1;
+  color: #fff; font-size: 14px; line-height: 1.5; text-shadow: 0 1px 14px rgba(0, 0, 0, .35);
+}
+.p-model-empty b { font-weight: 600; }
+
+.p-model-tools {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px;
+}
+.p-model-tool {
+  appearance: none; -webkit-appearance: none;
+  border: 1px solid rgba(49, 75, 59, .18);
+  background: rgba(255, 255, 255, .84);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; line-height: 1;
+  padding: 9px 13px; border-radius: 999px; cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.p-model-tool:hover { border-color: var(--green); }
+.p-model-tool:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.p-model-tool[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+
+.p-model-hint {
+  position: absolute; left: 14px; bottom: 12px; z-index: 2; margin: 0;
+  padding: 7px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--muted); font-size: 12px; line-height: 1.2;
+  pointer-events: none;
+}
+
+.p-model-noscript { margin: 12px 0 0; color: var(--muted); font-size: 14px; }
+
+.p-model-stage:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+.p-model-stage:-webkit-full-screen { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+
+@media (max-width: 560px) {
+  .p-model-stage { height: 300px; }
+  .p-model-tools { left: 10px; right: 10px; top: auto; bottom: 10px; justify-content: center; }
+  .p-model-hint { display: none; }
+}
+
 /* ===================== MOBILE CTA ===================== */
 
 .mobile-cta { display: none; }
