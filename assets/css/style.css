@@ -1134,6 +1134,12 @@ img { max-width: 100%; }
 
 .btn--ghost:hover { background: var(--green); color: #fff; }
 
+/* кнопка «Печать проекта» — рядом с «Запросить точный расчёт» в блоке допов */
+.addons-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.p-print-btn { display: inline-flex; align-items: center; gap: 8px; }
+.p-print-btn svg { flex: none; }
+@media print { .p-actions, .addons-cta, .mobile-cta, .header, .footer { display: none !important; } }
+
 /* галерея */
 .p-gallery { display: grid; gap: 10px; }
 
@@ -1518,6 +1524,25 @@ img { max-width: 100%; }
 .p-model-tool:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .p-model-tool[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
 
+/* панель «части модели / кровля» — слева сверху */
+.p-model-panel {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+.p-model-group { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.p-model-group-label {
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2;
+}
+.p-model-chips { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
+.p-model-chip { padding: 7px 11px; font-size: 12px; }
+.p-model-chip--part[aria-pressed="true"] { background: rgba(255, 255, 255, .86); border-color: rgba(49, 75, 59, .18); color: var(--ink); }
+.p-model-chip--part[aria-pressed="false"] { background: rgba(255, 255, 255, .45); border-color: rgba(49, 75, 59, .14); border-style: dashed; color: var(--muted); text-decoration: line-through; }
+
 .p-model-hint {
   position: absolute; left: 14px; bottom: 12px; z-index: 2; margin: 0;
   padding: 7px 11px; border-radius: 999px;
@@ -1536,6 +1561,9 @@ img { max-width: 100%; }
   .p-model-stage { height: 300px; }
   .p-model-tools { left: 10px; right: 10px; top: auto; bottom: 10px; justify-content: center; }
   .p-model-hint { display: none; }
+  .p-model-panel { top: 8px; left: 8px; gap: 6px; max-width: calc(100% - 16px); }
+  .p-model-group-label { display: none; }
+  .p-model-chip { padding: 6px 9px; font-size: 11px; }
 }
 
 /* ===================== MOBILE CTA ===================== */
