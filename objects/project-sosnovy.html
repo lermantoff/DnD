@@ -172,7 +172,7 @@
   <section class="wrap p-block" id="model">
     <small>3D-МОДЕЛЬ</small>
     <h2>Дом в объёме</h2>
-    <p class="p-model-lead">Вращайте модель и приближайте масштаб — посмотрите дом со всех сторон до начала строительства.</p>
+    <p class="p-model-lead">Вращайте модель, скрывайте крышу, чтобы увидеть планировку, и примеряйте материал кровли — посмотрите дом со всех сторон до начала строительства.</p>
 
     <!-- Файл модели: ../assets/models/sosnovy.glb (glb/gltf кладём в assets/models/) -->
     <div class="p-model" data-model-viewer data-model="../assets/models/sosnovy.glb">
@@ -193,6 +193,17 @@
           <button type="button" class="p-model-tool" data-model-rotate aria-pressed="true">Автоповорот</button>
           <button type="button" class="p-model-tool" data-model-reset>Сбросить вид</button>
           <button type="button" class="p-model-tool" data-model-fullscreen>На весь экран</button>
+        </div>
+
+        <div class="p-model-panel" data-model-panel hidden>
+          <div class="p-model-group" data-model-parts-group hidden>
+            <span class="p-model-group-label">Части модели</span>
+            <div class="p-model-chips" data-model-parts role="group" aria-label="Показать или скрыть части модели"></div>
+          </div>
+          <div class="p-model-group" data-model-covers-group hidden>
+            <span class="p-model-group-label">Кровля</span>
+            <div class="p-model-chips" data-model-covers role="group" aria-label="Материал кровли"></div>
+          </div>
         </div>
 
         <p class="p-model-hint" data-model-hint hidden>Потяните, чтобы повернуть · масштаб — колесом или жестом</p>
@@ -312,7 +323,13 @@
           <div><span>Допы</span><b id="sum-addons">0 ₽</b></div>
           <div class="addons-grand"><span>Итого</span><b id="sum-total">1 497 000 ₽</b></div>
         </div>
-        <a class="btn" href="#contact">Запросить точный расчёт ↗</a>
+        <div class="addons-cta">
+          <a class="btn" href="#contact">Запросить точный расчёт ↗</a>
+          <button type="button" class="btn btn--ghost p-print-btn" data-print-project aria-label="Печать проекта или сохранение в PDF">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M7 3h10a1 1 0 0 1 1 1v4h1.5A2.5 2.5 0 0 1 22 10.5v5A2.5 2.5 0 0 1 19.5 18H18v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2H4.5A2.5 2.5 0 0 1 2 15.5v-5A2.5 2.5 0 0 1 4.5 8H6V4a1 1 0 0 1 1-1zm1 2v3h8V5H8zm-1 12v3h10v-3H7zm-2-2h14a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5H5a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5zm2-4h2v2H7v-2z"/></svg>
+          Печать проекта
+        </button>
+        </div>
       </div>
       <p class="p-note" style="margin-top:18px">Цены указаны для базового проекта. Любые изменения в проекте могут повлиять на сумму. Точную стоимость фиксируем в договоре.</p>
     </div>
@@ -541,6 +558,7 @@
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../assets/js/site-data.js"></script>
 <script src="../assets/js/site.js"></script>
 <script src="../assets/js/model-viewer.js" defer></script>
+<script src="../assets/js/project-print.js" defer></script>
 <script>
   // Мобильное меню
   const toggle = document.querySelector('.toggle');
