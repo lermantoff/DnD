@@ -113,7 +113,36 @@
     recalc();
   }
 
-  function init() { initContacts(); initProject(); }
+  /* --- 3. Карточки проектов в списках: <article data-project-card="sosnovy"> ---
+     Название, характеристики, фото и цена берутся из SITE_DATA.projects.
+     HTML внутри карточки — запасной вариант, если JS не выполнился. */
+  function initProjectCards() {
+    document.querySelectorAll('[data-project-card]').forEach(function (card) {
+      var p = (D.projects || {})[card.getAttribute('data-project-card')];
+      if (!p) return;
+
+      var titleEl = card.querySelector('h3');
+      if (titleEl && p.title) {
+        var link = titleEl.querySelector('a');
+        (link || titleEl).textContent = p.title;
+      }
+
+      var specs = card.querySelector('.project-specs');
+      if (specs && p.specs) specs.textContent = p.specs;
+
+      var priceEl = card.querySelector('.project-price');
+      var base = p.prices && p.prices.base;
+      if (priceEl && base != null) priceEl.textContent = 'от ' + fmt(base);
+
+      var img = card.querySelector('img');
+      if (img && p.image) {
+        img.src = p.image;
+        img.alt = (p.title || '') + (p.area ? ', ' + p.area + ' м²' : '');
+      }
+    });
+  }
+
+  function init() { initContacts(); initProject(); initProjectCards(); }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

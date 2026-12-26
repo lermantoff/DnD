@@ -74,15 +74,29 @@
       }, aboutSec);
     }
 
-    // Планировка
+    // Планировка (комнаты группируются по этажам)
     var planSec = byHeading(/планировк/i);
-    d.plan = { img: '', rooms: [] };
+    d.plan = { img: '', imgs: [], floors: [] };
     if (planSec) {
-      var pi = planSec.querySelector('.p-plan figure img');
-      if (pi) d.plan.img = abs(pi.currentSrc || pi.src);
-      each('.rooms li', function (li) {
-        d.plan.rooms.push([txt(li.querySelector('b')), txt(li.querySelector('span'))]);
+      each('figure img', function (im) {
+        var u = abs(im.currentSrc || im.src);
+        if (u) d.plan.imgs.push(u);
       }, planSec);
+      d.plan.img = d.plan.imgs[0] || '';
+      each('.p-plan-card, .p-floor', function (f) {
+        var rooms = [];
+        each('.rooms li', function (li) {
+          rooms.push([txt(li.querySelector('b')), txt(li.querySelector('span'))]);
+        }, f);
+        if (rooms.length) d.plan.floors.push({ title: txt(f.querySelector('h3')), rooms: rooms });
+      }, planSec);
+      if (!d.plan.floors.length) {
+        var rooms = [];
+        each('.rooms li', function (li) {
+          rooms.push([txt(li.querySelector('b')), txt(li.querySelector('span'))]);
+        }, planSec);
+        if (rooms.length) d.plan.floors.push({ title: '', rooms: rooms });
+      }
     }
 
     // Комплектации (все панели, независимо от активной вкладки)
@@ -181,7 +195,9 @@
   function optimizeImages(d) {
     var jobs = [];
     if (d.mainImg) jobs.push(compressImage(d.mainImg, 1200, 0.70).then(function (u) { d.mainImg = u; }));
-    if (d.plan && d.plan.img) jobs.push(compressImage(d.plan.img, 1100, 0.72).then(function (u) { d.plan.img = u; }));
+    if (d.plan && d.plan.imgs) d.plan.imgs.forEach(function (p, i) {
+      jobs.push(compressImage(p, 900, 0.72).then(function (u) { d.plan.imgs[i] = u; }));
+    });
     (d.photos || []).forEach(function (p, i) {
       jobs.push(compressImage(p, 640, 0.65).then(function (u) { d.photos[i] = u; }));
     });
@@ -243,15 +259,24 @@
     }
 
     // планировка
-    if (d.plan.img || d.plan.rooms.length) {
+    if (d.plan && (d.plan.img || (d.plan.floors && d.plan.floors.length))) {
       h.push('<section class="sec page-break"><h2>Планировка дома</h2><div class="plan">');
-      if (d.plan.img) h.push('<img src="' + esc(d.plan.img) + '" alt="Планировка дома">');
-      if (d.plan.rooms.length) {
-        h.push('<ul class="rooms">');
-        d.plan.rooms.forEach(function (r) {
-          h.push('<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>');
+      if (d.plan.imgs && d.plan.imgs.length) {
+        h.push('<div class="plan-imgs">');
+        d.plan.imgs.forEach(function (u, i) { h.push('<img src="' + esc(u) + '" alt="План этажа ' + (i + 1) + '">'); });
+        h.push('</div>');
+      } else if (d.plan.img) h.push('<img src="' + esc(d.plan.img) + '" alt="Планировка дома">');
+      if (d.plan.floors && d.plan.floors.length) {
+        h.push('<div class="plan-rooms">');
+        d.plan.floors.forEach(function (f) {
+          if (f.title) h.push('<h4>' + esc(f.title) + '</h4>');
+          h.push('<ul class="rooms">');
+          f.rooms.forEach(function (r) {
+            h.push('<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>');
+          });
+          h.push('</ul>');
         });
-        h.push('</ul>');
+        h.push('</div>');
       }
       h.push('</div></section>');
     }
@@ -371,9 +396,11 @@
     '.note{break-inside:avoid;page-break-inside:avoid;padding:2.6mm 4mm;background:#f3f4ee;border-left:3px solid var(--g);border-radius:0 2mm 2mm 0;font-size:10pt}',
     '.plan{display:grid;grid-template-columns:1.5fr 1fr;gap:6mm;align-items:start}',
     '.plan img{width:100%;border-radius:2mm;display:block}',
+    '.plan-imgs{display:grid;gap:4mm}',
     '.rooms{list-style:none;margin:0;padding:0}',
     '.rooms li{display:flex;justify-content:space-between;gap:4mm;padding:1.8mm 0;border-bottom:1px solid var(--line);font-size:10.5pt}',
     '.rooms li b{white-space:nowrap}',
+    '.plan-rooms h4{margin:2.4mm 0 0.6mm;font-size:10.5pt;color:var(--g)}',
     '.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5mm}',
     '.photos img{width:100%;height:38mm;object-fit:cover;border-radius:2mm;display:block}',
     '.spec{margin:0}',
