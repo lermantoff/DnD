@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,7 +47,7 @@
       <span>ГОСПОДИН <br>ДОМ</span>
     </a>
     <nav id="menu" aria-label="Основная навигация">
-      <a href="#projects">Проекты</a>
+      <a href="catalog.html">Каталог</a>
       <a href="#homes-list">Дома</a>
       <a href="#baths">Бани</a>
       <a href="#about">О компании</a>
@@ -88,16 +88,19 @@
       <i class="hp-zone hp-zone-2"></i>
       <i class="hp-zone hp-zone-3"></i>
       <i class="hp-zone hp-zone-4"></i>
-      <img class="hp-img hp-1" src="assets/images/1_1.png" alt="" fetchpriority="high">
-      <img class="hp-img hp-2" src="assets/images/1_2.png" alt="" fetchpriority="high">
-      <img class="hp-img hp-3" src="assets/images/1_3.png" alt="" fetchpriority="high">
-      <img class="hp-img hp-4" src="assets/images/1_4.png" alt="" fetchpriority="high">
+      <img class="hp-img hp-1" src="assets/images/1.jpg" alt="" fetchpriority="high">
+      <img class="hp-img hp-2" src="assets/images/2.jpg" alt="" fetchpriority="high">
+      <img class="hp-img hp-3" src="assets/images/3.jpg" alt="" fetchpriority="high">
+      <img class="hp-img hp-4" src="assets/images/4.jpg" alt="" fetchpriority="high">
     </div>
     <div class="wrap hero-wrap-content">
       
       <h1>Дома и бани,<br>в которых <em>хочется жить</em></h1>
       <p>Строим в Новгородской, Ленинградской, Московской, Тверской и соседних областях. Фиксируем комплектацию и стоимость в договоре.</p>
-      <a class="btn" href="#contact">Обсудить проект ↗</a>
+      <div class="hero-actions">
+        <a class="btn" href="articles/raschet-stoimosti.html">Рассчитать стоимость ↗</a>
+        <a class="btn" href="catalog.html">Выбрать проект ↗</a>
+      </div>
     </div>
   </section>
 
@@ -137,9 +140,9 @@
         <div>
           <h3>Загородные дома</h3>
           <p>Каркасные дома и дома из бруса для дачи и постоянного проживания.</p>
-          <a href="#homes-list">Каркасные дома ↗</a>
-          <a href="#homes-list">Дома из бруса ↗</a>
-          <a href="#homes-list">Все проекты домов ↗</a>
+          <a href="catalog.html#type=dom&amp;material=karkas">Каркасные дома ↗</a>
+          <a href="catalog.html#type=dom&amp;material=brus">Дома из бруса ↗</a>
+          <a href="catalog.html#type=dom">Все проекты домов ↗</a>
         </div>
       </article>
       <article>
@@ -147,9 +150,9 @@
         <div>
           <h3>Бани под ключ</h3>
           <p>Подберём решение для отдыха и загородного участка.</p>
-          <a href="#baths">Каркасные бани ↗</a>
-          <a href="#baths">Бани из бруса ↗</a>
-          <a href="#homes-list">Все проекты бань ↗</a>
+          <a href="catalog.html#type=banya&amp;material=karkas">Каркасные бани ↗</a>
+          <a href="catalog.html#type=banya&amp;material=brus">Бани из бруса ↗</a>
+          <a href="catalog.html#type=banya">Все проекты бань ↗</a>
         </div>
       </article>
       <article>
@@ -157,7 +160,7 @@
         <div>
           <h3>Каталог проектов</h3>
           <p>Выберите основу для будущего строительства.</p>
-          <a href="#homes-list">Все проекты ↗</a>
+          <a href="catalog.html">Все проекты ↗</a>
         </div>
       </article>
     </div>
@@ -196,9 +199,9 @@
     </div>
 
     <figure class="founder-card">
-      <img src="assets/images/dir.png" alt="Малышев Константин Васильевич — основатель компании «Господин Дом»" loading="lazy">
+      <img src="assets/images/dir.png" alt="Малышев Константин Отчество — основатель компании «Господин Дом»" loading="lazy">
       <figcaption>
-        <strong>Малышев<br>Константин<br>Васильевич</strong>
+        <strong>Малышев<br>Константин<br>Отчество</strong>
         <span>Основатель компании</span>
       </figcaption>
     </figure>
@@ -211,31 +214,28 @@
     <small>ПРИМЕРЫ РЕШЕНИЙ</small>
     <h2>Наши дома</h2>
     <div class="projects">
-      <article class="project">
-        <img src="assets/images/object1/1.jpg" alt="Каркасный дом «Сосновый», 96 м²" loading="lazy">
+      <article class="project" data-project-card="sosnovy">
+        <img src="assets/images/project-sosnovy/1.jpg" alt="Каркасный дом «Сосновый», 96 м²" loading="lazy">
         <div class="project-body">
-          <h3><a href="objects/project-sosnovy.html">Дом «Сосновый»</a></h3>
+          <h3><a class="project-link" href="objects/project-sosnovy.html">Дом «Сосновый»</a></h3>
           <p class="project-specs">96 м² · каркас · 2 спальни</p>
           <span class="project-price">от 1 497 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
-      <article class="project">
-        <img src="assets/images/3_1.png" alt="Дом из бруса «Озёрный», 120 м²" loading="lazy">
+      <article class="project" data-project-card="astra">
+        <img src="assets/images/project-astra/1.jpg" alt="Дом из бруса «Астра», 120 м²" loading="lazy">
         <div class="project-body">
-          <h3>Дом «Озёрный»</h3>
+          <h3><a class="project-link" href="objects/project-astra.html">Дом «Астра»</a></h3>
           <p class="project-specs">120 м² · брус · 3 спальни</p>
           <span class="project-price">от 2 400 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
-      <article class="project">
+      <article class="project" data-project-card="lesnoy">
         <img src="assets/images/4_1.png" alt="Каркасный дом «Лесной», 150 м²" loading="lazy">
         <div class="project-body">
-          <h3>Дом «Лесной»</h3>
+          <h3><a class="project-link" href="#contact">Дом «Лесной»</a></h3>
           <p class="project-specs">150 м² · каркас · 4 спальни</p>
           <span class="project-price">от 3 100 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
     </div>
@@ -246,31 +246,28 @@
     <small>ДЛЯ ОТДЫХА</small>
     <h2>Наши бани</h2>
     <div class="projects">
-      <article class="project">
+      <article class="project" data-project-card="parnaya">
         <img src="assets/images/5_1.png" alt="Баня из бруса «Парная», 36 м²" loading="lazy">
         <div class="project-body">
-          <h3>Баня «Парная»</h3>
+          <h3><a class="project-link" href="#contact">Баня «Парная»</a></h3>
           <p class="project-specs">36 м² · брус · парная + комната отдыха</p>
           <span class="project-price">от 750 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
-      <article class="project">
+      <article class="project" data-project-card="gostevaya">
         <img src="assets/images/6_1.png" alt="Каркасная баня «Гостевая», 48 м²" loading="lazy">
         <div class="project-body">
-          <h3>Баня «Гостевая»</h3>
+          <h3><a class="project-link" href="#contact">Баня «Гостевая»</a></h3>
           <p class="project-specs">48 м² · каркас · терраса</p>
           <span class="project-price">от 980 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
-      <article class="project">
+      <article class="project" data-project-card="dachny">
         <img src="assets/images/6_2.png" alt="Дачный дом «Дачный», 64 м²" loading="lazy">
         <div class="project-body">
-          <h3>Дом «Дачный»</h3>
+          <h3><a class="project-link" href="#contact">Дом «Дачный»</a></h3>
           <p class="project-specs">64 м² · каркас · 2 спальни</p>
           <span class="project-price">от 1 250 000 ₽</span>
-          <a href="#contact">Рассчитать ↗</a>
         </div>
       </article>
     </div>
@@ -285,7 +282,7 @@
         <p>Видеообзор с площадки.</p>
       </div>
       <div class="video-frame">
-        <video controls preload="none" poster="assets/images/6-1.png">
+        <video controls preload="none" poster="assets/images/card-catalog.png">
           <source src="assets/video/video.mp4" type="video/mp4">
           Ваш браузер не поддерживает видео.
         </video>

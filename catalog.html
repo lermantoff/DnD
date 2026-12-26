@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог проектов домов и бань — Господин Дом</title>
+  <meta name="description" content="Каталог проектов деревянных домов и бань под ключ: каркасные и из бруса, от 36 до 150 м². Цены «от», характеристики, подбор по типу, материалу и площади. Господин Дом, Пестово.">
+  <meta property="og:title" content="Каталог проектов домов и бань — Господин Дом">
+  <meta property="og:description" content="Деревянные дома и бани под ключ: каркасные и из бруса, 36–150 м². Выберите проект и оставьте заявку на расчёт.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://gospodin-dom.ru/assets/images/logo.png">
+  <meta property="og:url" content="https://gospodin-dom.ru/catalog.html">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GeneralContractor",
+    "name": "Господин Дом",
+    "telephone": "+7 996 568 10 46",
+    "areaServed": "Новгородская область",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Пестово",
+      "addressRegion": "Новгородская область",
+      "addressCountry": "RU"
+    }
+  }
+  </script>
+
+  <style>
+    /* ---------- Каталог проектов ---------- */
+    .catalog-page { padding-block: 28px var(--section); }
+    .catalog-page .p-breadcrumbs { padding-top: 0; }
+    .catalog-head { max-width: 720px; margin-top: 22px; }
+    .catalog-head small { display: inline-block; font-weight: 700; letter-spacing: .16em; color: #5d6a2e; font-size: 13px; }
+    .catalog-head h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -.04em; line-height: 1.1; margin: 12px 0 14px; }
+    .catalog-lead { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0; }
+
+    /* ---------- Подбор проектов: группы-карточки ----------
+       Каждый фильтр — самостоятельный белый блок с подписью-капсом.
+       Чипы внутри — мягкие пилюли на #f1f2ea, выбранный — тёмно-зелёный.
+       Сортировка — такой же блок у правого края последней строки. */
+    .catalog-filters {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch; gap: 14px;
+      margin: 28px 0 20px;
+    }
+    .cat-filter-row {
+      position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px;
+      padding: 37px 14px 14px;
+      background: #fff;
+      border: 1px solid #e9ebe0;
+      border-radius: 16px;
+    }
+    .cat-filter-label {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .14em;
+      text-transform: uppercase; color: #5d6a2e;
+    }
+    .cat-chip {
+      display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+      height: 36px; padding: 0 14px;
+      border: 1px solid transparent; border-radius: 999px;
+      background: #f1f2ea; color: #3a433b;
+      font: inherit; font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer;
+      transition: background .2s ease, color .2s ease, transform .15s ease;
+    }
+    .cat-chip:hover { background: #e5e9da; color: var(--green); }
+    .cat-chip:active { transform: scale(.97); }
+    .cat-chip[aria-pressed="true"] { background: var(--green); color: #fff; }
+    .cat-chip[aria-pressed="true"]:hover { background: #263c2f; color: #fff; }
+    .cat-chip:focus-visible { outline: 2px solid #788438; outline-offset: 2px; }
+    .cat-price-input {
+      width: 104px; height: 36px; padding: 0 14px;
+      border: 1px solid transparent; border-radius: 999px;
+      background: #f1f2ea; color: var(--ink);
+      font: inherit; font-size: 13px; font-weight: 500; line-height: 1;
+      appearance: textfield; -moz-appearance: textfield;
+      transition: background-color .2s ease;
+    }
+    .cat-price-input::-webkit-outer-spin-button,
+    .cat-price-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .cat-price-input::placeholder { color: #7c8377; font-weight: 400; }
+    .cat-price-input:hover { background: #e5e9da; }
+    .cat-price-input:focus-visible { outline: 2px solid #788438; outline-offset: 2px; background: #fff; }
+    .cat-price-dash { color: #9aa292; font-size: 13px; line-height: 1; }
+    /* Сортировка занимает две колонки в последней строке — сетка из 8 блоков остаётся ровной, без пустой ячейки */
+    .cat-filter-row:has(.cat-sort) { grid-column: span 2; padding: 14px; justify-content: flex-start; }
+    .cat-sort { width: 100%; max-width: 420px; }
+    .cat-sort {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+      font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: .14em;
+      text-transform: uppercase; color: #5d6a2e;
+    }
+    .cat-sort select {
+      appearance: none; -webkit-appearance: none;
+      width: 100%; height: 36px; min-width: 210px; padding: 0 38px 0 16px;
+      border: 1px solid transparent; border-radius: 999px;
+      background: #f1f2ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23314b3b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center / 12px 8px;
+      color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; line-height: 1; cursor: pointer;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .cat-sort select:hover { background-color: #e5e9da; }
+    .cat-sort select:focus-visible { outline: 2px solid #788438; outline-offset: 2px; }
+
+    .catalog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .catalog-count { margin: 0; font-size: 14px; color: var(--muted); }
+    .catalog-reset { border: 0; background: #eeefe8; padding: 9px 16px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; color: var(--green); cursor: pointer; transition: background .2s ease; }
+    .catalog-reset:hover { background: #e2e6d9; }
+    .catalog-reset[hidden] { display: none; }
+
+    .project[hidden],
+    #catalog-grid[hidden] { display: none; }
+
+    .catalog-empty { padding: 44px 24px; text-align: center; background: #eeefe8; border-radius: var(--radius); }
+    .catalog-empty[hidden] { display: none; }
+    .catalog-empty p { margin: 0 0 6px; font-weight: 600; font-size: 18px; }
+    .catalog-empty span { display: block; color: var(--muted); font-size: 14px; }
+    .catalog-empty .btn { margin-top: 18px; }
+
+    .catalog-note { margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .catalog-note a { color: var(--green); font-weight: 600; text-decoration: none; }
+    .catalog-note a:hover { text-decoration: underline; }
+
+    /* Планшет: две колонки, сортировка — обычная ячейка */
+    @media (max-width: 1240px) {
+      .catalog-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cat-filter-row:has(.cat-sort) { grid-column: auto; }
+    }
+    /* Средние экраны: чуть плотнее чипы, чтобы «Площадь» помещалась в строку */
+    @media (max-width: 900px) {
+      .cat-filter-row { gap: 8px 5px; }
+      .cat-chip { padding: 0 12px; }
+    }
+    /* Узкие экраны: одна колонка на всю ширину */
+    @media (max-width: 800px) {
+      .catalog-filters { grid-template-columns: 1fr; gap: 12px; margin: 24px 0 18px; }
+      .cat-sort select { min-width: 0; }
+    }
+    @media (max-width: 560px) {
+      .cat-filter-row { padding: 35px 14px 12px; border-radius: 14px; gap: 8px 4px; }
+      .cat-filter-label { top: 13px; left: 14px; }
+      .cat-chip { height: 34px; padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SVG-спрайт иконок соцсетей -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="ic-vk" viewBox="0 0 24 24"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.72-1.45-.86-.84-1.24-.95-1.46-.95-.3 0-.39.09-.39.51v1.31c0 .36-.12.58-1.09.58-1.61 0-3.39-.98-4.65-2.79C5.9 11.65 5.16 9.6 5.16 9.24c0-.22.09-.42.5-.42h1.46c.37 0 .51.17.65.57.72 2.09 1.92 3.92 2.42 3.92.18 0 .27-.09.27-.55V10.5c-.06-.98-.58-1.06-.58-1.41 0-.17.14-.33.36-.33h2.29c.31 0 .42.16.42.53v2.85c0 .31.14.42.23.42.18 0 .33-.11.66-.44 1.02-1.14 1.75-2.9 1.75-2.9.09-.21.25-.41.62-.41h1.46c.44 0 .53.22.44.53-.18.84-1.93 3.29-1.93 3.29-.15.25-.21.36 0 .64.15.21.65.64.98 1.03.61.69 1.07 1.27 1.2 1.67.12.4-.09.6-.52.6z"/></symbol>
+  <symbol id="ic-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Господин Дом — на главную">
+      <img src="assets/images/logo.png" alt="Логотип Господин Дом">
+      <span>ГОСПОДИН <br>ДОМ</span>
+    </a>
+    <nav id="menu" aria-label="Основная навигация">
+      <a href="catalog.html" aria-current="page">Каталог</a>
+      <a href="catalog.html#type=dom">Дома</a>
+      <a href="catalog.html#type=banya">Бани</a>
+      <a href="index.html#about">О компании</a>
+      <a href="index.html#contact">Контакты</a>
+      <div class="menu-contacts">
+        <a class="tel" href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#7910171f16391e160a09161d1017541d1614570b0c" data-site-email><span class="__cf_email__" data-cfemail="c5acaba3aa85a2aab6b5aaa1acabe8a1aaa8ebb7b0">[email&#160;protected]</span></a>
+        <div class="socials" aria-label="Мы в соцсетях">
+          <a class="soc" href="https://vk.com/" data-site-link="vk" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vk"/></svg></a>
+          <a class="soc soc-max" href="https://max.ru/u/f9LHodD0cOJIS87UMRhBEG-35uD1eiegw7mFl9DZgT10DoF1ptCyrtnolpo" data-site-link="max" target="_blank" rel="noopener" aria-label="MAX" title="MAX">MAX</a>
+          <a class="soc" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></a>
+          <a class="soc" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg></a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-right">
+      <div class="header-contacts">
+        <a class="tel" href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#2c45424a436c4b435f5c4348454201484341025e59" data-site-email><span class="__cf_email__" data-cfemail="432a2d252c03242c30332c272a2d6e272c2e6d3136">[email&#160;protected]</span></a>
+      </div>
+      <div class="socials" aria-label="Мы в соцсетях">
+        <a class="soc" href="https://vk.com/" data-site-link="vk" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vk"/></svg></a>
+        <a class="soc soc-max" href="https://max.ru/u/f9LHodD0cOJIS87UMRhBEG-35uD1eiegw7mFl9DZgT10DoF1ptCyrtnolpo" data-site-link="max" target="_blank" rel="noopener" aria-label="MAX" title="MAX">MAX</a>
+        <a class="soc" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></a>
+        <a class="soc" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg></a>
+      </div>
+      <button class="toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+
+<main id="top">
+
+  <section class="wrap catalog-page" id="catalog">
+    <nav class="p-breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Каталог проектов</span>
+    </nav>
+
+    <div class="catalog-head">
+      <small>КАТАЛОГ ПРОЕКТОВ</small>
+      <h1>Каталог проектов домов и бань</h1>
+      <p class="catalog-lead">Готовые проекты, по которым мы уже строим: каркасные дома и дома из бруса, бани под ключ. Цены указаны «от» за базовую комплектацию — точная стоимость зависит от комплектации и доставки.</p>
+    </div>
+
+    <div class="catalog-filters" role="group" aria-label="Фильтры проектов">
+      <div class="cat-filter-row" role="group" aria-label="Тип постройки">
+        <span class="cat-filter-label">Тип</span>
+        <button type="button" class="cat-chip" data-filter="type" data-value="all" aria-pressed="true">Все</button>
+        <button type="button" class="cat-chip" data-filter="type" data-value="dom" aria-pressed="false">Дома</button>
+        <button type="button" class="cat-chip" data-filter="type" data-value="banya" aria-pressed="false">Бани</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Технология">
+        <span class="cat-filter-label">Технология</span>
+        <button type="button" class="cat-chip" data-filter="material" data-value="all" aria-pressed="true">Все</button>
+        <button type="button" class="cat-chip" data-filter="material" data-value="karkas" aria-pressed="false">Каркас</button>
+        <button type="button" class="cat-chip" data-filter="material" data-value="brus" aria-pressed="false">Брус</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Площадь">
+        <span class="cat-filter-label">Площадь</span>
+        <button type="button" class="cat-chip" data-filter="area" data-value="all" aria-pressed="true">Любая</button>
+        <button type="button" class="cat-chip" data-filter="area" data-value="small" aria-pressed="false">до 60 м²</button>
+        <button type="button" class="cat-chip" data-filter="area" data-value="mid" aria-pressed="false">60–120 м²</button>
+        <button type="button" class="cat-chip" data-filter="area" data-value="large" aria-pressed="false">от 120 м²</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Этажность">
+        <span class="cat-filter-label">Этажность</span>
+        <button type="button" class="cat-chip" data-filter="floors" data-value="all" aria-pressed="true">Любая</button>
+        <button type="button" class="cat-chip" data-filter="floors" data-value="1" aria-pressed="false">1 этаж</button>
+        <button type="button" class="cat-chip" data-filter="floors" data-value="2" aria-pressed="false">2 этажа</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Количество спален">
+        <span class="cat-filter-label">Спальни</span>
+        <button type="button" class="cat-chip" data-filter="bedrooms" data-value="all" aria-pressed="true">Любое</button>
+        <button type="button" class="cat-chip" data-filter="bedrooms" data-value="1" aria-pressed="false">1</button>
+        <button type="button" class="cat-chip" data-filter="bedrooms" data-value="2" aria-pressed="false">2</button>
+        <button type="button" class="cat-chip" data-filter="bedrooms" data-value="3" aria-pressed="false" title="3 и больше">3+</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Терраса">
+        <span class="cat-filter-label">Терраса</span>
+        <button type="button" class="cat-chip" data-filter="terrace" data-value="all" aria-pressed="true">Все</button>
+        <button type="button" class="cat-chip" data-filter="terrace" data-value="yes" aria-pressed="false">Есть</button>
+        <button type="button" class="cat-chip" data-filter="terrace" data-value="no" aria-pressed="false">Нет</button>
+      </div>
+      <div class="cat-filter-row" role="group" aria-label="Цена">
+        <span class="cat-filter-label">Цена, ₽</span>
+        <input class="cat-price-input" type="number" id="price-min" name="price-min" inputmode="numeric" min="0" step="50000" placeholder="от" aria-label="Цена от">
+        <span class="cat-price-dash" aria-hidden="true">—</span>
+        <input class="cat-price-input" type="number" id="price-max" name="price-max" inputmode="numeric" min="0" step="50000" placeholder="до" aria-label="Цена до">
+      </div>
+      <div class="cat-filter-row">
+        <label class="cat-sort">Сортировка
+          <select id="catalog-sort">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Цена: сначала дешевле</option>
+            <option value="price-desc">Цена: сначала дороже</option>
+            <option value="area-asc">Площадь: по возрастанию</option>
+            <option value="area-desc">Площадь: по убыванию</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="catalog-bar">
+      <p class="catalog-count" id="catalog-count" aria-live="polite">Показано 6 из 6 проектов</p>
+      <button type="button" class="catalog-reset" id="catalog-reset" hidden>Сбросить фильтры</button>
+    </div>
+
+    <!-- Карточки ниже — запасной вариант без JS. При включённом JS список
+         целиком строится из assets/js/site-data.js (SITE_DATA.projects). -->
+    <div class="projects" id="catalog-grid">
+      <article class="project" data-type="dom" data-material="karkas" data-area="96" data-floors="1" data-bedrooms="2" data-dimensions="8 × 12 м" data-terrace="yes" data-price="1497000">
+        <img src="assets/images/object1/1.jpg" alt="Каркасный дом «Сосновый», 96 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="objects/project-sosnovy.html">Дом «Сосновый»</a></h3>
+          <p class="project-specs">96 м² · каркас · 2 спальни</p>
+          <span class="project-price">от 1 497 000 ₽</span>
+        </div>
+      </article>
+      <article class="project" data-type="dom" data-material="brus" data-area="120" data-floors="2" data-bedrooms="3" data-dimensions="6 × 10 м" data-terrace="no" data-price="2400000">
+        <img src="assets/images/3_1.png" alt="Дом из бруса «Озёрный», 120 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="#contact">Дом «Озёрный»</a></h3>
+          <p class="project-specs">120 м² · брус · 3 спальни</p>
+          <span class="project-price">от 2 400 000 ₽</span>
+        </div>
+      </article>
+      <article class="project" data-type="dom" data-material="karkas" data-area="150" data-floors="2" data-bedrooms="4" data-dimensions="7,5 × 10 м" data-terrace="no" data-price="3100000">
+        <img src="assets/images/4_1.png" alt="Каркасный дом «Лесной», 150 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="#contact">Дом «Лесной»</a></h3>
+          <p class="project-specs">150 м² · каркас · 4 спальни</p>
+          <span class="project-price">от 3 100 000 ₽</span>
+        </div>
+      </article>
+      <article class="project" data-type="banya" data-material="brus" data-area="36" data-floors="1" data-bedrooms="0" data-dimensions="6 × 6 м" data-terrace="no" data-price="750000">
+        <img src="assets/images/5_1.png" alt="Баня из бруса «Парная», 36 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="#contact">Баня «Парная»</a></h3>
+          <p class="project-specs">36 м² · брус · парная + комната отдыха</p>
+          <span class="project-price">от 750 000 ₽</span>
+        </div>
+      </article>
+      <article class="project" data-type="banya" data-material="karkas" data-area="48" data-floors="1" data-bedrooms="0" data-dimensions="6 × 8 м" data-terrace="yes" data-price="980000">
+        <img src="assets/images/6_1.png" alt="Каркасная баня «Гостевая», 48 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="#contact">Баня «Гостевая»</a></h3>
+          <p class="project-specs">48 м² · каркас · терраса</p>
+          <span class="project-price">от 980 000 ₽</span>
+        </div>
+      </article>
+      <article class="project" data-type="dom" data-material="karkas" data-area="64" data-floors="1" data-bedrooms="2" data-dimensions="8 × 8 м" data-terrace="no" data-price="1250000">
+        <img src="assets/images/6_2.png" alt="Дачный дом «Дачный», 64 м²" loading="lazy">
+        <div class="project-body">
+          <h3><a class="project-link" href="#contact">Дом «Дачный»</a></h3>
+          <p class="project-specs">64 м² · каркас · 2 спальни</p>
+          <span class="project-price">от 1 250 000 ₽</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="catalog-empty" id="catalog-empty" hidden>
+      <p>Ничего не найдено</p>
+      <span>Попробуйте изменить условия подбора — или расскажите, что нужно, и мы подберём решение.</span>
+      <button type="button" class="btn" id="catalog-empty-reset">Сбросить фильтры</button>
+    </div>
+
+    <p class="catalog-note">Нужен проект, которого нет в каталоге? <a href="#contact">Напишите нам</a> — спроектируем под ваш участок и бюджет.</p>
+  </section>
+
+<!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-inner">
+      <div>
+        <small>ЕСТЬ ИДЕЯ?</small>
+        <h2>Давайте обсудим<br>ваш будущий дом</h2>
+        <p>Позвоните нам или оставьте заявку.</p>
+        <a class="contact-tel" href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+      </div>
+      <form id="lead-form" novalidate>
+        <label>Имя
+          <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться">
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+7 ___ ___ __ __">
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>Согласен на обработку персональных данных в соответствии с <a href="privacy.html">политикой конфиденциальности</a></span>
+        </label>
+        <button class="btn" type="submit">Запросить консультацию ↗</button>
+        <small class="form-note">Ответим в течение 15 минут в рабочее время.</small>
+        <p class="form-success" hidden>Спасибо! Заявка отправлена — свяжемся с вами в ближайшее время.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+
+    <!-- Бренд и контакты -->
+    <div class="footer-brand">
+      <a class="footer-logo" href="index.html" aria-label="Господин Дом — на главную">
+        <img src="assets/images/logo.png" alt="Логотип Господин Дом">
+        <span>Господин <br>Дом</span>
+      </a>
+      <p class="footer-tagline">Строительная компания · Пестово</p>
+      <p class="footer-copy">© 2026 · Строительство деревянных домов под ключ</p>
+      <div class="footer-contacts">
+        <a href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#7a13141c153a1d15090a151e1314571e151754080f" data-site-email><span class="__cf_email__" data-cfemail="533a3d353c13343c20233c373a3d7e373c3e7d2126">[email&#160;protected]</span></a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Клиенту">
+      <h4>Клиенту</h4>
+      <a href="articles/dogovor.html">Договор</a>
+      <a href="articles/shema-raboty.html">Схема работы</a>
+      <a href="articles/dostavka.html">Доставка</a>
+      <a href="articles/otzyvy.html">Отзывы</a>
+      <a href="articles/my-postroili.html">Мы построили</a>
+      <a href="articles/akcii-i-skidki.html">Акции и скидки</a>
+      <a href="articles/faq.html">Вопрос-ответ</a>
+      <a href="articles/raschet-doma.html">Расчёт дома — калькулятор</a>
+    </nav>
+
+    <!-- Услуги -->
+    <nav class="footer-col" aria-label="Услуги">
+      <h4>Услуги</h4>
+      <a href="articles/proektirovanie.html">Проектирование</a>
+    </nav>
+
+    <!-- Технология -->
+    <nav class="footer-col" aria-label="Технология">
+      <h4>Технология</h4>
+      <a href="articles/brusovaya.html">Брусовая</a>
+      <a href="articles/karkasnaya.html">Каркасная</a>
+      <a href="articles/gosty-i-snipy.html">ГОСТы и СНиПы</a>
+      <a href="articles/materialy.html">Материалы</a>
+      <a href="articles/profilirovannyj-brus.html">Профилированный брус</a>
+      <a href="articles/komplektacii.html">Комплектации</a>
+      <a href="articles/partnery.html">Партнёры</a>
+      <a href="articles/blog.html">Блог</a>
+    </nav>
+
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2026 Господин Дом</span>
+    <a href="privacy.html">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<!-- Мобильная панель быстрой связи. Замените ссылки на реальные номера WhatsApp/Telegram -->
+<div class="mobile-cta" aria-label="Быстрая связь">
+  <a class="cta-call" href="tel:+79965681046" data-site-call>Позвонить</a>
+  <a class="cta-wa" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="cta-tg" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener">Telegram</a>
+</div>
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/js/site-data.js"></script>
+<script src="assets/js/site.js"></script>
+
+<script>
+  // Мобильное меню
+  const toggle = document.querySelector('.toggle');
+  const nav = document.querySelector('.header nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') nav.classList.remove('open');
+  });
+
+  // Тень шапки при скролле
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Простая маска телефона
+  const phone = document.querySelector('input[name="phone"]');
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g, '');
+    if (d.startsWith('8')) d = '7' + d.slice(1);
+    if (d && !d.startsWith('7')) d = '7' + d;
+    d = d.slice(0, 11);
+    let out = '';
+    if (d.length) out = '+7';
+    if (d.length > 1) out += ' ' + d.slice(1, 4);
+    if (d.length > 4) out += ' ' + d.slice(4, 7);
+    if (d.length > 7) out += '-' + d.slice(7, 9);
+    if (d.length > 9) out += '-' + d.slice(9, 11);
+    phone.value = out;
+  });
+
+  // Форма: демо-обработчик. Подключите здесь Formspree / Telegram-бота / свой API
+  const form = document.getElementById('lead-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    // TODO: fetch('https://formspree.io/f/ВАШ_ID', { method: 'POST', body: new FormData(form) })
+    form.querySelector('.form-success').hidden = false;
+    form.querySelector('.btn').disabled = true;
+  });
+</script>
+<script src="assets/js/facts-autoplay.js"></script>
+
+<script>
+  // Фильтры каталога: тип, материал, площадь + сортировка. Работают без перезагрузки.
+  (function () {
+    var grid = document.getElementById('catalog-grid');
+    if (!grid) return;
+
+    var D = window.SITE_DATA || {};
+    var P = D.projects || {};
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function fmt(n) {
+      return Number(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ') + ' ₽';
+    }
+
+    // Карточки строятся из SITE_DATA.projects (assets/js/site-data.js):
+    // title, type, material, area, floors, terrace, specs, image, url, prices.base.
+    // url пустой — карточка ведёт на форму (#contact).
+    // HTML-карточки внутри #catalog-grid — запасной вариант, если JS не выполнился.
+    if (Object.keys(P).length) {
+      grid.innerHTML = Object.keys(P).map(function (key) {
+        var p = P[key] || {};
+        // Вся карточка — ссылка на страницу проекта; если её нет (url пустой) — на форму.
+        var url = p.url || '#contact';
+        var title = esc(p.title || key);
+        var h3 = '<a class="project-link" href="' + esc(url) + '">' + title + '</a>';
+        var base = p.prices && p.prices.base != null ? Number(p.prices.base) : 0;
+        return '<article class="project"' +
+          ' data-type="' + esc(p.type || '') + '"' +
+          ' data-material="' + esc(p.material || '') + '"' +
+          ' data-area="' + esc(p.area != null ? p.area : '') + '"' +
+          ' data-floors="' + esc(p.floors != null ? p.floors : '') + '"' +
+          ' data-bedrooms="' + esc(p.bedrooms != null ? p.bedrooms : '') + '"' +
+          ' data-dimensions="' + esc(p.dimensions || '') + '"' +
+          ' data-terrace="' + (p.terrace ? 'yes' : 'no') + '"' +
+          ' data-price="' + base + '">' +
+          (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc((p.title || key) + (p.area ? ', ' + p.area + ' м²' : '')) + '" loading="lazy">' : '') +
+          '<div class="project-body">' +
+            '<h3>' + h3 + '</h3>' +
+            '<p class="project-specs">' + esc(p.specs || '') + '</p>' +
+            '<span class="project-price">' + (base ? 'от ' + fmt(base) : '') + '</span>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.project'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.cat-chip'));
+    var sortSel = document.getElementById('catalog-sort');
+    var countEl = document.getElementById('catalog-count');
+    var resetBtn = document.getElementById('catalog-reset');
+    var emptyEl = document.getElementById('catalog-empty');
+    var emptyReset = document.getElementById('catalog-empty-reset');
+
+    // Состояние фильтров собираем из чипов: какой data-filter есть — тот ключ и фильтруется.
+    var priceMin = document.getElementById('price-min');
+    var priceMax = document.getElementById('price-max');
+
+    var state = { sort: 'default', priceMin: '', priceMax: '' };
+    chips.forEach(function (chip) {
+      if (!(chip.dataset.filter in state)) state[chip.dataset.filter] = 'all';
+    });
+    var order = cards.slice(); // порядок карточек = порядок записей в site-data.js
+
+    function plural(n, one, few, many) {
+      var n10 = n % 10, n100 = n % 100;
+      if (n10 === 1 && n100 !== 11) return one;
+      if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+      return many;
+    }
+
+
+    function areaMatch(area, group) {
+      if (group === 'all') return true;
+      if (group === 'small') return area < 60;
+      if (group === 'mid') return area >= 60 && area <= 120;
+      if (group === 'large') return area > 120;
+      return true;
+    }
+
+    function sortCards(list) {
+      if (state.sort === 'default') return order.slice();
+      var arr = list.slice();
+      arr.sort(function (a, b) {
+        var pa = Number(a.dataset.price), pb = Number(b.dataset.price);
+        var aa = Number(a.dataset.area), ab = Number(b.dataset.area);
+        if (state.sort === 'price-asc') return pa - pb;
+        if (state.sort === 'price-desc') return pb - pa;
+        if (state.sort === 'area-asc') return aa - ab;
+        if (state.sort === 'area-desc') return ab - aa;
+        return 0;
+      });
+      return arr;
+    }
+
+    // Карточка подходит, если по всем ключам фильтра (кроме sort) она совпала
+    // с выбранным чипом; 'all' — «любое значение». Ключ фильтра = data-* на карточке.
+    function matches(card) {
+      var ok = Object.keys(state).every(function (key) {
+        if (key === 'sort' || key === 'priceMin' || key === 'priceMax') return true;
+        var v = state[key];
+        if (v === 'all') return true;
+        if (key === 'area') return areaMatch(Number(card.dataset.area), v);
+        if (key === 'bedrooms') {
+          var b = Number(card.dataset.bedrooms);
+          if (v === '3') return b >= 3; // чип «3+» — три спальни и больше
+          return b === Number(v);
+        }
+        return card.dataset[key] === v;
+      });
+      if (!ok) return false;
+      var price = Number(card.dataset.price);
+      if (state.priceMin !== '' && price < Number(state.priceMin)) return false;
+      if (state.priceMax !== '' && price > Number(state.priceMax)) return false;
+      return true;
+    }
+
+    function isDirty() {
+      if (state.priceMin !== '' || state.priceMax !== '') return true;
+      return Object.keys(state).some(function (key) {
+        if (key === 'sort') return state.sort !== 'default';
+        if (key === 'priceMin' || key === 'priceMax') return false;
+        return state[key] !== 'all';
+      });
+    }
+
+    function apply() {
+      var visible = [];
+      cards.forEach(function (card) {
+        var ok = matches(card);
+        card.hidden = !ok;
+        if (ok) visible.push(card);
+      });
+
+      sortCards(visible).forEach(function (card) { grid.appendChild(card); });
+
+      chips.forEach(function (chip) {
+        chip.setAttribute('aria-pressed', chip.dataset.value === state[chip.dataset.filter] ? 'true' : 'false');
+      });
+
+      var total = cards.length;
+      var n = visible.length;
+      countEl.textContent = 'Показано ' + n + ' из ' + total + ' ' + plural(total, 'проекта', 'проектов', 'проектов');
+      emptyEl.hidden = n !== 0;
+      grid.hidden = n === 0;
+
+      resetBtn.hidden = !isDirty();
+    }
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state[chip.dataset.filter] = chip.dataset.value;
+        apply();
+      });
+    });
+
+    sortSel.addEventListener('change', function () {
+      state.sort = sortSel.value;
+      apply();
+    });
+
+    function readPrice() {
+      state.priceMin = priceMin.value !== '' ? String(Math.max(0, Math.round(Number(priceMin.value) || 0))) : '';
+      state.priceMax = priceMax.value !== '' ? String(Math.max(0, Math.round(Number(priceMax.value) || 0))) : '';
+    }
+    [priceMin, priceMax].forEach(function (input) {
+      input.addEventListener('input', function () { readPrice(); apply(); });
+    });
+
+    function resetAll() {
+      Object.keys(state).forEach(function (key) {
+        if (key === 'sort') state[key] = 'default';
+        else if (key === 'priceMin' || key === 'priceMax') state[key] = '';
+        else state[key] = 'all';
+      });
+      sortSel.value = 'default';
+      priceMin.value = '';
+      priceMax.value = '';
+      apply();
+    }
+    resetBtn.addEventListener('click', resetAll);
+    emptyReset.addEventListener('click', resetAll);
+
+    // Фильтры из адреса: catalog.html#type=dom&material=karkas (можно area=, sort=).
+    // Старые якоря #homes / #baths тоже понимаем.
+    // Допустимые значения берём из чипов и списка сортировки:
+    // добавили чип с новым data-value — он сразу понимается и в адресе.
+    var allowed = {};
+    chips.forEach(function (chip) {
+      var f = chip.dataset.filter;
+      if (!allowed[f]) allowed[f] = [];
+      if (allowed[f].indexOf(chip.dataset.value) === -1) allowed[f].push(chip.dataset.value);
+    });
+    allowed.sort = Array.prototype.map.call(sortSel.options, function (o) { return o.value; });
+
+    function applyHash() {
+      var h = location.hash.replace(/^#/, '');
+      if (!h) return;
+      var params = {};
+      if (h === 'homes') params.type = 'dom';
+      else if (h === 'baths') params.type = 'banya';
+      else {
+        h.split('&').forEach(function (part) {
+          var kv = part.split('=');
+          if (kv.length === 2) params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1]);
+        });
+      }
+      // Адрес задаёт картину целиком: сначала сбрасываем всё в «все/по умолчанию»,
+      // потом ставим то, что есть в хэше. Иначе старые фильтры «прилипали» бы к ссылке.
+      var recognized = Object.keys(allowed).filter(function (key) {
+        return params[key] && allowed[key].indexOf(params[key]) !== -1;
+      });
+      var hasPrice = ['priceMin', 'priceMax'].some(function (key) {
+        return params[key] != null && params[key] !== '' && isFinite(Number(params[key]));
+      });
+      if (!recognized.length && !hasPrice) return;
+
+      Object.keys(state).forEach(function (key) {
+        if (key === 'sort') state[key] = 'default';
+        else if (key === 'priceMin' || key === 'priceMax') state[key] = '';
+        else state[key] = 'all';
+      });
+      recognized.forEach(function (key) { state[key] = params[key]; });
+      // Цена в адресе: #priceMin=1000000&priceMax=2500000 (необязательно)
+      ['priceMin', 'priceMax'].forEach(function (key) {
+        var v = params[key];
+        if (v != null && v !== '' && isFinite(Number(v))) state[key] = String(Math.max(0, Math.round(Number(v))));
+      });
+      sortSel.value = state.sort;
+      priceMin.value = state.priceMin;
+      priceMax.value = state.priceMax;
+      apply();
+    }
+    window.addEventListener('hashchange', applyHash);
+    applyHash();
+    apply();
+  })();
+</script>
+</body>
+</html>
