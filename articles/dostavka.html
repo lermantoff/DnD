@@ -11,15 +11,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <style>
-    .policy { padding-block: 40px 72px; max-width: 760px; }
+    .policy { padding-block: 40px 72px; }
+    .policy > .wrap { max-width: 760px; }
     .policy h1 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; margin: 0 0 16px; }
     .policy h2 { font-size: 20px; margin: 32px 0 10px; }
     .policy p, .policy li { color: var(--muted); font-size: 15px; line-height: 1.7; }
     .policy a:not(.btn):not(.back-link) { color: var(--green); }
     .policy .lead { font-size: 17px; line-height: 1.65; color: var(--ink); }
-    .policy > small { display: inline-block; font-weight: 700; letter-spacing: .16em; color: #5d6a2e; font-size: 13px; text-transform: uppercase; }
+    .policy > .wrap > small { display: inline-block; font-weight: 700; letter-spacing: .16em; color: #5d6a2e; font-size: 13px; text-transform: uppercase; }
     .policy .faq-cta { margin-top: 56px; }
     .policy .faq-cta p { margin: 0; font-size: 18px; font-weight: 600; color: var(--ink); }
+
+    
+
+    @media (max-width: 900px) {
+      .dcalc-grid { grid-template-columns: 1fr; }
+      .dcalc-map-wrap { min-height: 360px; }
+    }
+    @media (max-width: 520px) {
+      .dcalc .wrap { width: calc(100% - 32px); }
+      .dcalc-panel { padding: 18px; }
+      .dcalc-map-wrap { min-height: 300px; }
+    }
   </style>
 </head>
 <body>
@@ -37,7 +50,7 @@
       <span>ГОСПОДИН <br>ДОМ</span>
     </a>
     <nav id="menu" aria-label="Основная навигация">
-      <a href="../index.html#projects">Проекты</a>
+      <a href="../catalog.html">Каталог</a>
       <a href="../index.html#homes-list">Дома</a>
       <a href="../index.html#baths">Бани</a>
       <a href="../index.html#about">О компании</a>
@@ -69,11 +82,17 @@
   </div>
 </header>
 
-<main class="wrap policy">
-  <a class="back-link" href="../index.html">← На главную</a>
-  <small>КЛИЕНТУ</small>
-  <h1>Доставка</h1>
-  <p class="lead">Доставляем дома и бани по всей России. В радиусе 500 км от Пестово — бесплатно.</p>
+<main class="policy">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">← На главную</a>
+    <small>КЛИЕНТУ</small>
+    <h1>Доставка</h1>
+    <p class="lead">Доставляем дома и бани по всей России. В радиусе 500 км от Пестово — бесплатно.</p>
+  </div>
+
+  
+
+  <div class="wrap">
   <h2>Бесплатная доставка</h2>
   <p>Бесплатная доставка действует в радиусе 500 км от Пестово (Новгородская область). Условия для конкретного адреса подтвердим при расчёте.</p>
 
@@ -89,10 +108,11 @@
   </ul>
 
   <h2>Что входит</h2>
-  <p>Доставка до места строительства, разгрузка и сборка на участке. Точную стоимость с учётом адреса назовём при <a href="raschet-doma.html">расчёте</a>.</p>
+  <p>Доставка до места строительства, разгрузка и сборка на участке. Точную стоимость с учётом адреса назовём при <a href="#delivery-calc">расчёте</a>.</p>
   <div class="faq-cta">
     <p>Остались вопросы? Подскажем по вашему проекту.</p>
     <a class="btn" href="../index.html#contact">Задать вопрос ↗</a>
+  </div>
   </div>
 </main>
 
@@ -163,6 +183,7 @@
 
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../assets/js/site-data.js"></script>
 <script src="../assets/js/site.js"></script>
+<script src="../assets/js/delivery-calc.js"></script>
 <script>
   const toggle = document.querySelector('.toggle');
   const nav = document.querySelector('.header nav');

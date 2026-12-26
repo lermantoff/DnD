@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Расчёт стоимости дома или бани — онлайн-квиз | Господин Дом</title>
+  <meta name="description" content="Онлайн-расчёт стоимости деревянного дома или бани под ключ: ответьте на несколько вопросов о проекте — пришлём предварительный расчёт в течение 15 минут.">
+  <meta property="og:title" content="Расчёт стоимости дома или бани — Господин Дом">
+  <meta property="og:description" content="Онлайн-расчёт стоимости деревянного дома или бани под ключ.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <style>
+    /* ---------- Квиз «Расчёт стоимости» ---------- */
+    .quiz-page { padding-block: 40px var(--section); }
+    .quiz-page > small { display: inline-block; font-weight: 700; letter-spacing: .16em; color: #5d6a2e; font-size: 13px; }
+    .quiz-page h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -.04em; line-height: 1.1; margin: 12px 0 14px; }
+    .quiz-lead { max-width: 640px; color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0; }
+
+    .quiz { max-width: 760px; margin-top: 32px; padding: 28px; background: #eeefe8; border-radius: var(--radius); }
+    .quiz-head { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .quiz-step { flex: none; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .quiz-progress { flex: 1; height: 6px; border-radius: 999px; background: #dfe2d9; overflow: hidden; }
+    .quiz-progress span { display: block; height: 100%; width: 0; background: var(--green); border-radius: inherit; transition: width .3s ease; }
+
+    .quiz-panel { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .quiz-panel[hidden] { display: none; }
+    .quiz-panel legend { padding: 0; margin-bottom: 16px; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+
+    .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .quiz-option { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #fff; border: 1px solid #cfd4c6; border-radius: 12px; cursor: pointer; font-size: 15px; line-height: 1.3; transition: border-color .2s ease, background .2s ease; }
+    .quiz-option:hover { border-color: var(--green); }
+    .quiz-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .quiz-option::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #a9aea4; background: #fff; transition: border-color .2s ease; }
+    .quiz-option:has(input:checked) { border-color: var(--green); background: #e8ebe2; }
+    .quiz-option:has(input:checked)::before { border: 5px solid var(--green); }
+    .quiz-option:has(input:focus-visible) { outline: 2px solid #788438; outline-offset: 2px; }
+
+    .quiz-fields { display: grid; gap: 14px; max-width: 440px; }
+    .quiz-fields label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    .quiz-fields input[type="text"],
+    .quiz-fields input[type="tel"],
+    .quiz-select { width: 100%; padding: 14px 16px; border: 1px solid #cfd4c6; border-radius: 12px; background: #fff; font: inherit; font-size: 16px; color: var(--ink); transition: border-color .2s ease, box-shadow .2s ease; }
+    .quiz-fields input[type="text"]:focus,
+    .quiz-fields input[type="tel"]:focus,
+    .quiz-select:focus { outline: none; border-color: #788438; box-shadow: 0 0 0 3px rgba(120, 132, 56, .18); }
+    .quiz-select { max-width: 440px; cursor: pointer; }
+    .quiz-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .quiz-consent input { margin-top: 3px; accent-color: var(--green); }
+    .quiz-consent a { color: var(--green); }
+
+    .quiz-error { margin: 14px 0 0; color: #a33b2e; font-size: 14px; line-height: 1.5; }
+    .quiz-error[hidden] { display: none; }
+
+    .quiz-nav { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .quiz-nav .btn { margin-top: 0; }
+    .quiz-nav .btn[hidden] { display: none; }
+
+    .quiz-result { padding-top: 4px; }
+    .quiz-result[hidden] { display: none; }
+    .quiz-result h2 { margin: 0 0 10px; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.02em; line-height: 1.15; }
+    .quiz-result > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; max-width: 560px; }
+    .quiz-summary { margin: 20px 0 0; border-top: 1px solid var(--line); }
+    .quiz-summary > div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+    .quiz-summary dt { color: var(--muted); }
+    .quiz-summary dd { margin: 0; font-weight: 600; text-align: right; }
+    .quiz-result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .quiz-result-actions .btn { margin-top: 0; }
+
+    @media (max-width: 560px) {
+      .quiz { padding: 20px 16px; }
+      .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="ic-vk" viewBox="0 0 24 24"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.72-1.45-.86-.84-1.24-.95-1.46-.95-.3 0-.39.09-.39.51v1.31c0 .36-.12.58-1.09.58-1.61 0-3.39-.98-4.65-2.79C5.9 11.65 5.16 9.6 5.16 9.24c0-.22.09-.42.5-.42h1.46c.37 0 .51.17.65.57.72 2.09 1.92 3.92 2.42 3.92.18 0 .27-.09.27-.55V10.5c-.06-.98-.58-1.06-.58-1.41 0-.17.14-.33.36-.33h2.29c.31 0 .42.16.42.53v2.85c0 .31.14.42.23.42.18 0 .33-.11.66-.44 1.02-1.14 1.75-2.9 1.75-2.9.09-.21.25-.41.62-.41h1.46c.44 0 .53.22.44.53-.18.84-1.93 3.29-1.93 3.29-.15.25-.21.36 0 .64.15.21.65.64.98 1.03.61.69 1.07 1.27 1.2 1.67.12.4-.09.6-.52.6z"/></symbol>
+  <symbol id="ic-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+</svg>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html" aria-label="Господин Дом — на главную">
+      <img src="../assets/images/logo.png" alt="Логотип Господин Дом">
+      <span>ГОСПОДИН <br>ДОМ</span>
+    </a>
+    <nav id="menu" aria-label="Основная навигация">
+      <a href="../catalog.html">Каталог</a>
+      <a href="../index.html#homes-list">Дома</a>
+      <a href="../index.html#baths">Бани</a>
+      <a href="../index.html#about">О компании</a>
+      <a href="../index.html#contact">Контакты</a>
+      <div class="menu-contacts">
+        <a class="tel" href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#3a53545c557a5d55494a555e5354175e555714484f" data-site-email><span class="__cf_email__" data-cfemail="650c0b030a25020a16150a010c0b48010a084b1710">[email&#160;protected]</span></a>
+        <div class="socials" aria-label="Мы в соцсетях">
+          <a class="soc" href="https://vk.com/" data-site-link="vk" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vk"/></svg></a>
+          <a class="soc soc-max" href="https://max.ru/u/f9LHodD0cOJIS87UMRhBEG-35uD1eiegw7mFl9DZgT10DoF1ptCyrtnolpo" data-site-link="max" target="_blank" rel="noopener" aria-label="MAX" title="MAX">MAX</a>
+          <a class="soc" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></a>
+          <a class="soc" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg></a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-right">
+      <div class="header-contacts">
+        <a class="tel" href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#9bf2f5fdf4dbfcf4e8ebf4fff2f5b6fff4f6b5e9ee" data-site-email><span class="__cf_email__" data-cfemail="95fcfbf3fad5f2fae6e5faf1fcfbb8f1faf8bbe7e0">[email&#160;protected]</span></a>
+      </div>
+      <div class="socials" aria-label="Мы в соцсетях">
+        <a class="soc" href="https://vk.com/" data-site-link="vk" target="_blank" rel="noopener" aria-label="ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-vk"/></svg></a>
+        <a class="soc soc-max" href="https://max.ru/u/f9LHodD0cOJIS87UMRhBEG-35uD1eiegw7mFl9DZgT10DoF1ptCyrtnolpo" data-site-link="max" target="_blank" rel="noopener" aria-label="MAX" title="MAX">MAX</a>
+        <a class="soc" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-tg"/></svg></a>
+        <a class="soc" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg></a>
+      </div>
+      <button class="toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap quiz-page">
+  <a class="back-link" href="../index.html">← На главную</a>
+  <small>ОНЛАЙН-РАСЧЁТ</small>
+  <h1>Расчёт стоимости дома или бани</h1>
+  <p class="quiz-lead">Ответьте на несколько вопросов о вашем проекте — передадим параметры менеджеру и пришлём предварительный расчёт в течение 15 минут в рабочее время. Стоимость фиксируем в договоре.</p>
+
+  <section class="quiz" id="quiz" aria-label="Квиз: расчёт стоимости">
+    <div class="quiz-head" id="quiz-head">
+      <span class="quiz-step" id="quiz-step">Шаг 1 из 6</span>
+      <div class="quiz-progress" aria-hidden="true"><span id="quiz-bar"></span></div>
+    </div>
+
+    <form id="quiz-form" novalidate>
+      <fieldset class="quiz-panel">
+        <legend>Что хотите построить?</legend>
+        <div class="quiz-options">
+          <label class="quiz-option"><input type="radio" name="object" value="Каркасный дом"><span>Каркасный дом</span></label>
+          <label class="quiz-option"><input type="radio" name="object" value="Дом из бруса"><span>Дом из бруса</span></label>
+          <label class="quiz-option"><input type="radio" name="object" value="Каркасная баня"><span>Каркасная баня</span></label>
+          <label class="quiz-option"><input type="radio" name="object" value="Баня из бруса"><span>Баня из бруса</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz-panel" hidden>
+        <legend>Какая площадь?</legend>
+        <div class="quiz-options">
+          <label class="quiz-option"><input type="radio" name="area" value="до 60 м²"><span>до 60 м²</span></label>
+          <label class="quiz-option"><input type="radio" name="area" value="60–120 м²"><span>60–120 м²</span></label>
+          <label class="quiz-option"><input type="radio" name="area" value="120–180 м²"><span>120–180 м²</span></label>
+          <label class="quiz-option"><input type="radio" name="area" value="больше 180 м²"><span>больше 180 м²</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz-panel" hidden>
+        <legend>Сколько этажей?</legend>
+        <div class="quiz-options">
+          <label class="quiz-option"><input type="radio" name="floors" value="1 этаж"><span>1 этаж</span></label>
+          <label class="quiz-option"><input type="radio" name="floors" value="1 этаж и мансарда"><span>1 этаж и мансарда</span></label>
+          <label class="quiz-option"><input type="radio" name="floors" value="2 этажа"><span>2 этажа</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz-panel" hidden>
+        <legend>Нужна терраса?</legend>
+        <div class="quiz-options">
+          <label class="quiz-option"><input type="radio" name="terrace" value="Нужна"><span>Нужна</span></label>
+          <label class="quiz-option"><input type="radio" name="terrace" value="Не нужна"><span>Не нужна</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz-panel" hidden>
+        <legend>Какая комплектация?</legend>
+        <div class="quiz-options">
+          <label class="quiz-option"><input type="radio" name="package" value="Без отделки"><span>Без отделки</span></label>
+          <label class="quiz-option"><input type="radio" name="package" value="Под ключ"><span>Под ключ</span></label>
+          <label class="quiz-option"><input type="radio" name="package" value="Пока не решил"><span>Пока не решил</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz-panel" hidden>
+        <legend>Куда отправить расчёт?</legend>
+        <div class="quiz-fields">
+          <label>Область строительства
+            <select class="quiz-select" name="region" required>
+              <option value="">Выберите область</option>
+              <option>Новгородская область</option>
+              <option>Ленинградская область</option>
+              <option>Московская область</option>
+              <option>Тверская область</option>
+              <option>Вологодская область</option>
+              <option>Псковская область</option>
+              <option>Другая область</option>
+            </select>
+          </label>
+          <label>Имя
+            <input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться">
+          </label>
+          <label>Телефон
+            <input type="tel" name="phone" inputmode="tel" autocomplete="tel" required placeholder="+7 ___ ___ __ __">
+          </label>
+          <label class="quiz-consent">
+            <input type="checkbox" name="consent" required>
+            <span>Согласен на обработку персональных данных в соответствии с <a href="../privacy.html">политикой конфиденциальности</a></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <p class="quiz-error" id="quiz-error" role="alert" hidden></p>
+
+      <div class="quiz-nav">
+        <button class="btn btn--ghost" type="button" id="quiz-back" hidden>← Назад</button>
+        <button class="btn" type="submit" id="quiz-next">Далее →</button>
+      </div>
+    </form>
+
+    <div class="quiz-result" id="quiz-result" hidden aria-live="polite">
+      <h2>Спасибо! Заявка отправлена</h2>
+      <p>Менеджер свяжется с вами в течение 15 минут в рабочее время и пришлёт расчёт стоимости по вашим параметрам.</p>
+      <dl class="quiz-summary" id="quiz-summary"></dl>
+      <div class="quiz-result-actions">
+        <a class="btn" href="../catalog.html">Выбрать проект ↗</a>
+        <a class="btn btn--ghost" href="tel:+79965681046" data-site-call>Позвонить</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+
+    <!-- Бренд и контакты -->
+    <div class="footer-brand">
+      <a class="footer-logo" href="../index.html" aria-label="Господин Дом — на главную">
+        <img src="../assets/images/logo.png" alt="Логотип Господин Дом">
+        <span>ГОСПОДИН <br>ДОМ</span>
+      </a>
+      <p class="footer-tagline">Строительная компания · Пестово</p>
+      <p class="footer-copy">© 2026 · Строительство деревянных домов под ключ</p>
+      <div class="footer-contacts">
+        <a href="tel:+79965681046" data-site-phone>8 996 568 10 46</a>
+        <a class="email" href="/cdn-cgi/l/email-protection#c9a0a7afa689aea6bab9a6ada0a7e4ada6a4e7bbbc" data-site-email><span class="__cf_email__" data-cfemail="6c05020a032c0b031f1c0308050241080301421e19">[email&#160;protected]</span></a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Клиенту">
+      <h4>Клиенту</h4>
+      <a href="dogovor.html">Договор</a>
+      <a href="shema-raboty.html">Схема работы</a>
+      <a href="dostavka.html">Доставка</a>
+      <a href="otzyvy.html">Отзывы</a>
+      <a href="my-postroili.html">Мы построили</a>
+      <a href="akcii-i-skidki.html">Акции и скидки</a>
+      <a href="faq.html">Вопрос-ответ</a>
+      <a href="raschet-doma.html">Расчёт дома — калькулятор</a>
+    </nav>
+
+    <!-- Услуги -->
+    <nav class="footer-col" aria-label="Услуги">
+      <h4>Услуги</h4>
+      <a href="proektirovanie.html">Проектирование</a>
+    </nav>
+
+    <!-- Технология -->
+    <nav class="footer-col" aria-label="Технология">
+      <h4>Технология</h4>
+      <a href="brusovaya.html">Брусовая</a>
+      <a href="karkasnaya.html">Каркасная</a>
+      <a href="gosty-i-snipy.html">ГОСТы и СНиПы</a>
+      <a href="materialy.html">Материалы</a>
+      <a href="profilirovannyj-brus.html">Профилированный брус</a>
+      <a href="komplektacii.html">Комплектации</a>
+      <a href="partnery.html">Партнёры</a>
+      <a href="blog.html">Блог</a>
+    </nav>
+
+  </div>
+
+  <div class="wrap footer-bottom">
+    <span>© 2026 Господин Дом</span>
+    <a href="../privacy.html">Политика конфиденциальности</a>
+  </div>
+</footer>
+
+<div class="mobile-cta" aria-label="Быстрая связь">
+  <a class="cta-call" href="tel:+79965681046" data-site-call>Позвонить</a>
+  <a class="cta-wa" href="https://wa.me/qr/VETJZ4T443YAC1" data-site-link="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="cta-tg" href="https://t.me/Lerman_toff" data-site-link="telegram" target="_blank" rel="noopener">Telegram</a>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  const toggle = document.querySelector('.toggle');
+  const nav = document.querySelector('.header nav');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') nav.classList.remove('open');
+  });
+
+  const header = document.querySelector('.header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+<script src="../assets/js/site-data.js"></script>
+<script src="../assets/js/site.js"></script>
+
+<script>
+  // Квиз «Расчёт стоимости»: пошаговые вопросы + контакты.
+  // Отправка — демо (как форма на главной): подключите Formspree / Telegram-бота / свой API в submitQuiz().
+  (function () {
+    var form = document.getElementById('quiz-form');
+    if (!form) return;
+
+    var quiz = document.getElementById('quiz');
+    var panels = Array.prototype.slice.call(form.querySelectorAll('.quiz-panel'));
+    var stepEl = document.getElementById('quiz-step');
+    var barEl = document.getElementById('quiz-bar');
+    var headEl = document.getElementById('quiz-head');
+    var backBtn = document.getElementById('quiz-back');
+    var nextBtn = document.getElementById('quiz-next');
+    var errEl = document.getElementById('quiz-error');
+    var resultEl = document.getElementById('quiz-result');
+    var summaryEl = document.getElementById('quiz-summary');
+    var current = 0;
+
+    var LABELS = {
+      object: 'Что строим',
+      area: 'Площадь',
+      floors: 'Этажность',
+      terrace: 'Терраса',
+      package: 'Комплектация',
+      region: 'Регион строительства'
+    };
+
+    function show(n) {
+      current = Math.max(0, Math.min(panels.length - 1, n));
+      panels.forEach(function (panel, i) { panel.hidden = i !== current; });
+      stepEl.textContent = 'Шаг ' + (current + 1) + ' из ' + panels.length;
+      barEl.style.width = ((current + 1) / panels.length * 100) + '%';
+      backBtn.hidden = current === 0;
+      nextBtn.textContent = current === panels.length - 1 ? 'Получить расчёт' : 'Далее →';
+      errEl.hidden = true;
+      if (quiz.getBoundingClientRect().top < 0) quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(msg) {
+      errEl.textContent = msg;
+      errEl.hidden = false;
+    }
+
+    function validate(panel) {
+      var radios = panel.querySelectorAll('input[type="radio"]');
+      if (radios.length) {
+        var checked = Array.prototype.some.call(radios, function (r) { return r.checked; });
+        return checked ? '' : 'Выберите один из вариантов.';
+      }
+      var select = panel.querySelector('select[required]');
+      if (select && !select.value) return 'Выберите область строительства.';
+      var name = panel.querySelector('input[name="name"]');
+      if (name && !name.value.trim()) return 'Укажите имя.';
+      var phone = panel.querySelector('input[name="phone"]');
+      if (phone && phone.value.replace(/\D/g, '').length < 11) return 'Укажите телефон полностью: +7 ___ ___ __ __.';
+      var consent = panel.querySelector('input[name="consent"]');
+      if (consent && !consent.checked) return 'Отметьте согласие на обработку персональных данных.';
+      return '';
+    }
+
+    function row(dt, dd) {
+      var div = document.createElement('div');
+      var t = document.createElement('dt');
+      var d = document.createElement('dd');
+      t.textContent = dt;
+      d.textContent = dd;
+      div.appendChild(t);
+      div.appendChild(d);
+      return div;
+    }
+
+    function submitQuiz() {
+      // TODO: заменить на реальную отправку: fetch('https://formspree.io/f/ВАШ_ID', { method: 'POST', body: new FormData(form) })
+      summaryEl.innerHTML = '';
+      Object.keys(LABELS).forEach(function (key) {
+        var el = form.querySelector('input[name="' + key + '"]:checked') || form.querySelector('select[name="' + key + '"]');
+        if (el && el.value) summaryEl.appendChild(row(LABELS[key], el.value));
+      });
+      var name = form.querySelector('input[name="name"]');
+      var phone = form.querySelector('input[name="phone"]');
+      summaryEl.appendChild(row('Имя', name.value.trim()));
+      summaryEl.appendChild(row('Телефон', phone.value.trim()));
+
+      form.hidden = true;
+      headEl.hidden = true;
+      resultEl.hidden = false;
+      quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = validate(panels[current]);
+      if (msg) { showError(msg); return; }
+      if (current === panels.length - 1) submitQuiz();
+      else show(current + 1);
+    });
+
+    backBtn.addEventListener('click', function () { show(current - 1); });
+
+    // Маска телефона — как на главной
+    var phoneInput = form.querySelector('input[name="phone"]');
+    if (phoneInput) {
+      phoneInput.addEventListener('input', function () {
+        var d = phoneInput.value.replace(/\D/g, '');
+        if (d.startsWith('8')) d = '7' + d.slice(1);
+        if (d && !d.startsWith('7')) d = '7' + d;
+        d = d.slice(0, 11);
+        var out = '';
+        if (d.length) out = '+7';
+        if (d.length > 1) out += ' ' + d.slice(1, 4);
+        if (d.length > 4) out += ' ' + d.slice(4, 7);
+        if (d.length > 7) out += '-' + d.slice(7, 9);
+        if (d.length > 9) out += '-' + d.slice(9, 11);
+        phoneInput.value = out;
+      });
+    }
+
+    show(0);
+  })();
+</script>
+</body>
+</html>
