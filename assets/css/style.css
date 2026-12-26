@@ -584,6 +584,7 @@ img { max-width: 100%; }
 }
 
 .project {
+  position: relative;
   background: #eeefe8;
   border-radius: var(--radius);
   overflow: hidden;
@@ -621,6 +622,25 @@ img { max-width: 100%; }
   text-decoration: none;
   margin-top: 6px;
 }
+
+/* Заголовок-ссылка карточки: тот же размер и цвет, что и у заголовков без ссылки */
+.project h3 a {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  margin-top: 0;
+}
+.project:hover h3 a { color: var(--green); }
+
+/* Вся карточка кликабельна: ссылка заголовка растянута на весь блок */
+.project-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.project:has(.project-link:focus-visible) { outline: 2px solid #788438; outline-offset: 2px; }
+.project-link:focus-visible { outline: none; }
 
 /* ===================== VIDEO ===================== */
 
@@ -1335,6 +1355,44 @@ img { max-width: 100%; }
 }
 
 .rooms span { color: var(--muted); }
+
+/* планировка: этажи карточками в две колонки */
+.p-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+.p-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.p-plan-card h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+}
+
+.p-plan-card h3 span { color: var(--muted); font-weight: 400; font-size: 13px; }
+
+.p-plan-card figure { margin: 0; background: #fff; border-radius: calc(var(--radius) - 6px); overflow: hidden; }
+
+.p-plan-card img { width: 100%; height: auto; max-height: 340px; object-fit: contain; display: block; }
+
+.p-plan-card .rooms { font-size: 13.5px; }
+
+.p-plan-card .rooms li { padding: 7px 0; }
+
+.p-plan-card .rooms li:last-child { border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 700px) {
+  .p-plans { grid-template-columns: 1fr; }
+}
 
 /* комплектации */
 .packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
